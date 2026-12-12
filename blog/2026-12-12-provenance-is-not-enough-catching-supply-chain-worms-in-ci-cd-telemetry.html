@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Self-propagating npm worms now publish malware that carries valid provenance. Learn the runner, network, registry and repository signals that expose them, and which ones should page.">
+    <meta name="keywords" content="npm supply chain attack, Shai-Hulud, ChainDrop, CI/CD security, GitHub Actions, provenance, trusted publishing, egress monitoring, eBPF, runtime telemetry, SRE">
+    <meta property="og:title" content="Provenance Is Not Enough: Catching Supply Chain Worms in CI/CD Telemetry - SLO Education Hub">
+    <meta property="og:description" content="Self-propagating npm worms now publish malware that carries valid provenance. Learn the runner, network, registry and repository signals that expose them, and which ones should page.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://slo-education.com.au/blog/2026-12-12-provenance-is-not-enough-catching-supply-chain-worms-in-ci-cd-telemetry">
+    <meta property="article:published_time" content="2026-12-12">
+    <title>Provenance Is Not Enough: Catching Supply Chain Worms in CI/CD Telemetry - SLO Education Hub</title>
+    <link rel="stylesheet" href="../style/inter.css">
+    <link rel="stylesheet" href="../style/styles.css">
+    <link rel="stylesheet" href="../style/blog.css">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://slo-education.com.au/blog/2026-12-12-provenance-is-not-enough-catching-supply-chain-worms-in-ci-cd-telemetry">
+</head>
+<body>
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-consent-banner" class="cookie-banner" style="display: none;">
+        <div class="cookie-banner-content">
+            <p>
+                <strong>We value your privacy</strong><br>
+                We use cookies and analytics tools to improve your experience and understand how you use our site.
+                By clicking "Accept", you consent to the use of Google Analytics.
+                <a href="/privacy-policy" style="color: #fff; text-decoration: underline;">Learn more</a>
+            </p>
+            <div class="cookie-banner-buttons">
+                <button id="cookie-accept" class="cookie-btn cookie-accept">Accept</button>
+                <button id="cookie-decline" class="cookie-btn cookie-decline">Decline</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="/">SLO Education</a></h1>
+                <ul class="nav-links"></ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>Provenance Is Not Enough: Catching Supply Chain Worms in CI/CD Telemetry</h2>
+                <p class="hero-subtitle">Self-propagating npm worms now publish malware that carries valid provenance. Learn the runner, network, registry and repository signals that expose them, and which ones should page.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <a href="/blog/" class="blog-back-link">← Back to Blog</a>
+                <div class="blog-post-meta">
+                    <span>2026-12-12</span>
+                    <span class="blog-post-tag">Security</span><span class="blog-post-tag">Supply Chain</span><span class="blog-post-tag">Observability</span>
+                </div>
+                <article class="blog-post-content">
+<p>In August, Microsoft published its <a href="https://www.microsoft.com/en-us/security/blog/2026/08/04/chaindrop-supply-chain-compromise-anatomy-self-propagating-worm/">analysis of ChainDrop</a>, a self-propagating worm that compromised more than 400 npm packages across unrelated publishers, including widely used libraries such as keyv, flat-cache and cache-manager. One sentence in it should change how every platform team thinks about build security. Some of the malicious packages, Microsoft wrote, "can carry valid provenance because the publication originates from a legitimate workflow identity".</p>
+<p>Provenance is a tamper-evident seal on a jar. It proves the jar was sealed at the factory. It says nothing about whether somebody at the factory put something in it first. When the worm is running inside your legitimate release workflow, the seal is genuine and the contents are not.</p>
+<h2>Why: Worms Turn One Token Into Many Releases</h2>
+<p>ChainDrop is the latest in a line. In September 2025, <a href="https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem">CISA warned</a> that a worm known as Shai-Hulud had compromised more than 500 npm packages, harvesting GitHub tokens and cloud API keys and using developers' own npm credentials to publish tainted versions of their other packages. A second wave in November focused on CI environments. This year CISA has issued further alerts for supply chain compromises affecting the Axios package and Nx Console, and then came ChainDrop, which Microsoft describes as a variant of the same family.</p>
+<p>The mechanics Microsoft documented explain why these campaigns compound. The evidence pointed to stolen maintainer credentials for the initial compromise, and malicious versions were published straight to the registry, often with no matching commit, pull request, tag or release in the source repository. Installing an affected version ran a preinstall script that collected credentials from environment variables, configuration files and command-line tools, and on CI runners, from runner memory. With an npm publish token in hand, the worm listed every package that token could publish, added itself, bumped the patch version and published again. With GitHub credentials, it planted files such as <code>.vscode/tasks.json</code> and <code>.claude/settings.json</code> in repositories, as a second route back in.</p>
+<figure class="blog-figure">
+<svg viewBox="0 0 480 342" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dte419b8f6 dde419b8f6"><title id="dte419b8f6">Why supply chain worms compound</title><desc id="dde419b8f6">A loop of four steps. A publish token is stolen from a laptop, an environment variable or runner memory. A trojanised version ships with its patch number bumped and no matching commit or tag. Installs run its script on developer machines and CI runners. More tokens are harvested, and each one feeds the next wave.</desc><defs><marker id="arwe419b8f6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2D6A4F"/></marker></defs><rect x="70" y="14" width="394" height="56" rx="8" fill="#FAEEED" stroke="#A23B32" stroke-opacity="0.45"/><text x="88" y="38" font-size="15" fill="#1B4332" font-weight="600" text-anchor="start">A publish token is stolen</text><text x="88" y="57" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">from a laptop, an env variable or runner memory</text><path d="M267.0,70 L267.0,96" stroke="#2D6A4F" stroke-width="2" marker-end="url(#arwe419b8f6)"/><rect x="70" y="100" width="394" height="56" rx="8" fill="#FAEEED" stroke="#A23B32" stroke-opacity="0.45"/><text x="88" y="124" font-size="15" fill="#1B4332" font-weight="600" text-anchor="start">A trojanised version ships</text><text x="88" y="143" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">patch number bumped, no matching commit or tag</text><path d="M267.0,156 L267.0,182" stroke="#2D6A4F" stroke-width="2" marker-end="url(#arwe419b8f6)"/><rect x="70" y="186" width="394" height="56" rx="8" fill="#FBF3E7" stroke="#9A6114" stroke-opacity="0.45"/><text x="88" y="210" font-size="15" fill="#1B4332" font-weight="600" text-anchor="start">Installs run its script</text><text x="88" y="229" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">on developer machines and CI runners</text><path d="M267.0,242 L267.0,268" stroke="#2D6A4F" stroke-width="2" marker-end="url(#arwe419b8f6)"/><rect x="70" y="272" width="394" height="56" rx="8" fill="#FBF3E7" stroke="#9A6114" stroke-opacity="0.45"/><text x="88" y="296" font-size="15" fill="#1B4332" font-weight="600" text-anchor="start">More tokens are harvested</text><text x="88" y="315" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">npm, GitHub, cloud, Kubernetes and Vault</text><path d="M70,300.0 L40,300.0 L40,42.0 L66,42.0" fill="none" stroke="#52B788" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arwe419b8f6)"/><text x="34" y="171.0" font-size="12" fill="#2D6A4F" font-weight="600" text-anchor="middle" transform="rotate(-90 34 171.0)">each token feeds the next wave</text></svg>
+<figcaption>Every install is a chance to steal the credentials that publish the next release.</figcaption>
+</figure>
+<p>Every defence that inspects an artefact in isolation struggles against this. Signatures lag new versions. Lockfiles help only until somebody updates. Provenance attests to where a package was built, not to what the build did. What none of these campaigns can hide is behaviour, because a worm has to do things that a normal build never does.</p>
+<h2>What: Five Places a Worm Shows Up</h2>
+<figure class="blog-figure">
+<svg viewBox="0 0 480 338" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dt18955089 dd18955089"><title id="dt18955089">Five places a supply chain worm shows up in telemetry</title><desc id="dd18955089">Five rows: install, where a dependency runs a lifecycle script it never ran before; process, where a build launches unexpected runtimes and credential helpers; network, where a runner contacts a destination no build has used; registry, where a version appears with no tag, commit or workflow run; and repository, where editor or agent configuration files change unexpectedly.</desc><rect x="16" y="14" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,14 L21,68" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="39" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Install</text><text x="36" y="57" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">a dependency runs a lifecycle script it never ran before</text><text x="452" y="37" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">new script</text><rect x="16" y="78" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,78 L21,132" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="103" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Process</text><text x="36" y="121" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">a build launches runtimes and credential helpers</text><text x="452" y="101" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">token requests</text><rect x="16" y="142" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,142 L21,196" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="167" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Network</text><text x="36" y="185" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">a runner contacts a destination no build has used</text><text x="452" y="165" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">new egress</text><rect x="16" y="206" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,206 L21,260" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="231" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Registry</text><text x="36" y="249" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">a version appears with no tag, commit or run</text><text x="452" y="229" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">orphan release</text><rect x="16" y="270" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,270 L21,324" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="295" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Repository</text><text x="36" y="313" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">editor or agent config files change unexpectedly</text><text x="452" y="293" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">config drift</text></svg>
+<figcaption>Behaviour is the signal provenance cannot give you, and each of these is cheap to collect.</figcaption>
+</figure>
+<p><strong>Install.</strong> Lifecycle scripts are where execution starts. Record which dependencies run install scripts at all, and alert when an update introduces one that was not there before. Many teams can disable install scripts outright for most builds; those that cannot should at least know which packages need them, and why.</p>
+<p><strong>Process.</strong> Microsoft's hunting guidance for ChainDrop looks for a Node.js process launching the Bun runtime, and for that runtime then invoking credential helpers such as <code>gh auth token</code>, <code>gcloud config config-helper</code> and <code>az account get-access-token</code>. A build that has never asked for a cloud access token suddenly asking for three of them is about as clear a signal as security telemetry ever produces.</p>
+<p><strong>Network.</strong> A runner's normal destinations are a short list: your registries, your artefact store, your cloud provider. Anything new is worth knowing about, and on a runner that holds publish credentials it is worth paging about. You do not need to know the attacker's infrastructure in advance; you only need to know that no build has talked to it before.</p>
+<p><strong>Registry.</strong> Subscribe to publish events for the packages you maintain. Every version should map to a tag, a commit and a workflow run. An orphan version, published with no matching source change, is precisely the pattern Microsoft observed, and checking for it is deterministic rather than heuristic.</p>
+<p><strong>Repository.</strong> Alert on changes to editor and agent configuration files such as <code>.vscode/tasks.json</code> and <code>.claude/settings.json</code>, which can run commands automatically when a project is opened, and on new public repositories created by automation identities. ChainDrop's fallback exfiltration channel was a public GitHub repository created with stolen credentials, its description reading "Shai-Hulud: Here We Go Again".</p>
+<h2>How: Treat Runners Like Production</h2>
+<p>CI runners and developer workstations hold some of the most powerful credentials a company has (publish tokens, deploy roles, signing keys) and usually the least telemetry. Fix that imbalance first.</p>
+<p><strong>Collect runtime telemetry on runners.</strong> On self-hosted runners and Kubernetes build pools, eBPF-based sensors such as <a href="https://falco.org/">Falco</a> or <a href="https://tetragon.io/">Tetragon</a> record process, file and network activity with little overhead. On hosted runners, an egress-monitoring step can log or restrict the destinations each job contacts. Ship the events through your OpenTelemetry Collector with the repository, workflow and run ID as attributes, so an alert links straight to the run that caused it: the build-pipeline equivalent of an <a href="https://slo-education.com.au/blog/2026-08-28-from-spike-to-span-linking-metrics-logs-and-traces-with-exemplars">exemplar</a>. Send events off the runner as they happen. Tetragon's own <a href="https://tetragon.io/docs/threat-model/">threat model</a> is candid that an attacker with root can disable it, so telemetry still sitting on a compromised node cannot be trusted. Telemetry that has already left the node can.</p>
+<p><strong>Make release integrity a deterministic sensor.</strong> A machine can check every published version against four facts, and it never gets bored doing so.</p>
+<figure class="blog-figure">
+<svg viewBox="0 0 480 218" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dt0788f7df dd0788f7df"><title id="dt0788f7df">Release integrity: four facts every published version must have</title><desc id="dd0788f7df">Four checks for each published version: a git tag exists for it, the published tarball matches that commit, a recorded workflow run built it, and a named person approved the release. A version missing any of them should page its maintainers.</desc><rect x="16" y="14" width="448" height="40" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,14 L21,54" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="39" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">A git tag exists for this version</text><text x="452" y="39" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">tag</text><rect x="16" y="64" width="448" height="40" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,64 L21,104" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="89" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">The tarball matches that commit</text><text x="452" y="89" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">commit</text><rect x="16" y="114" width="448" height="40" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,114 L21,154" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="139" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">A recorded workflow run built it</text><text x="452" y="139" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">run ID</text><rect x="16" y="164" width="448" height="40" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,164 L21,204" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="189" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">A named person approved the release</text><text x="452" y="189" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">approver</text></svg>
+<figcaption>A release that maps to a tag, a commit, a run and a person is ordinary. One that maps to nothing is an incident.</figcaption>
+</figure>
+<p>The <a href="https://slo-education.com.au/blog/2026-09-15-rules-sensors-and-gates-the-sre-control-loop-inside-the-ai-dlc">rules, sensors and gates</a> model applies directly. The sensor is cheap, objective and blocking, and humans are kept for the judgement calls. Run it on every publish event rather than on a nightly schedule, and measure it like any other sensor: the time from a version appearing on the registry to its integrity verdict is a detection SLI, and for packages other people install, minutes matter.</p>
+<p><strong>Decide in advance what pages.</strong> Not every signal deserves to wake someone, so split them into events that are almost never benign and events that are merely unusual. An orphan release of a package you maintain, a build invoking a cloud credential helper it has never used, and new egress from a runner that holds publish credentials belong in the first group: page, and treat it as an incident until proven otherwise. A dependency update that introduces an install script, an editor configuration change in a pull request, and new egress from a runner with no secrets belong in the second: open a ticket or require a review, and let the volume tell you whether the baseline needs work.</p>
+<p><strong>Slow adoption down, slightly.</strong> Microsoft's guidance includes setting a minimum release age, so newly published versions are not installed until they have existed for a while. Worm releases do most of their damage in the hours before the community notices and the registry removes them. A short cooling-off period for non-urgent updates moves you out of that window at almost no cost, the same way a canary deployment keeps a bad release away from most users.</p>
+<p><strong>Rehearse the response, and measure it.</strong> Microsoft's remediation advice is unglamorous: find affected versions in lockfiles, caches and artefact stores, rotate credentials from a clean host, review token scopes and workflow approvals, and rebuild affected images and runners. Every one of those steps has a duration you can measure before you need it. "Time to rotate every credential a runner could read" is a perfectly good SLI, and the first drill usually turns up credentials nobody knew were there.</p>
+<p><strong>Use ephemeral runners, and know what they do not fix.</strong> A runner that is destroyed after every job cannot carry a worm from one build to the next, which removes a whole class of persistence. It does nothing about theft during the job. ChainDrop read credentials from runner memory while the build was running, and a token stolen at minute two is still valid after the runner is gone. Ephemerality limits what an attacker keeps; short-lived, narrowly scoped credentials limit what they take.</p>
+<p><strong>Prefer short-lived credentials, but do not stop there.</strong> Publishing through OIDC removes long-lived tokens from the picture, and that is a real improvement. ChainDrop shows where it ends: when the malicious code runs inside a trusted workflow, it inherits that workflow's identity. Pair short-lived credentials with protected environments, required approvals for release jobs and the integrity sensor above.</p>
+<h2>Builds Are Production Now</h2>
+<p>The comfortable assumption that the build system is internal plumbing, less important than the services it produces, does not survive contact with this year's evidence. The build holds the keys to everything it deploys and everything it publishes. It deserves the treatment any production system gets: telemetry, baselines, objectives and an on-call rotation that knows what normal looks like.</p>
+<p>Start there because it is the easiest place to start. A runner's normal is narrow (the same dependencies, the same destinations, the same steps, thousands of times a day), and narrow normals make anomalies obvious. The <a href="https://slo-education.com.au/blog/2026-12-12-seconds-to-break-out-days-to-notice-security-is-now-an-observability-problem">first article in this series</a> covers how to measure detection as a service, and <a href="https://slo-education.com.au/blog/2026-12-12-the-breach-came-through-an-integration-observing-oauth-tokens-and-saas-supply-chains">breaches that arrive through an integration</a> are the same supply chain problem one layer up, where the trusted thing is a SaaS token rather than a package.</p>
+                </article>
+                <p class="blog-ai-notice"><strong>This article was generated with the help of AI.</strong></p>
+            </div>
+        </section>
+
+        <div id="resources-section"></div>
+    </main>
+
+    <footer></footer>
+
+    <!-- Cookie Consent & Analytics Script -->
+    <script>
+        const CONSENT_KEY = 'slo-education-analytics-consent';
+        const consentBanner = document.getElementById('cookie-consent-banner');
+        const acceptBtn = document.getElementById('cookie-accept');
+        const declineBtn = document.getElementById('cookie-decline');
+
+        function checkConsent() {
+            const consent = localStorage.getItem(CONSENT_KEY);
+            if (consent === null) {
+                consentBanner.style.display = 'block';
+            } else if (consent === 'accepted') {
+                initializeAnalytics();
+            }
+        }
+
+        function initializeAnalytics() {
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=G-0XTFS0T3Y0';
+            document.head.appendChild(script);
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function(){ dataLayer.push(arguments); };
+            window.gtag('js', new Date());
+            window.gtag('config', 'G-0XTFS0T3Y0', { 'anonymize_ip': true });
+        }
+
+        acceptBtn.addEventListener('click', function() {
+            localStorage.setItem(CONSENT_KEY, 'accepted');
+            consentBanner.style.display = 'none';
+            initializeAnalytics();
+        });
+
+        declineBtn.addEventListener('click', function() {
+            localStorage.setItem(CONSENT_KEY, 'declined');
+            consentBanner.style.display = 'none';
+        });
+
+        checkConsent();
+    </script>
+
+    <script src="../scripts/menu.js"></script>
+    <script src="../scripts/resources.js" defer></script>
+    <script src="../scripts/footer.js" defer></script>
+</body>
+</html>

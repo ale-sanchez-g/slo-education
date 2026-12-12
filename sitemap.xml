@@ -268,4 +268,46 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://slo-education.com.au/blog/2026-12-12-seconds-to-break-out-days-to-notice-security-is-now-an-observability-problem</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://slo-education.com.au/blog/2026-12-12-australias-december-breaches-seeing-data-leave-before-it-appears-for-sale</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://slo-education.com.au/blog/2026-12-12-patching-is-not-remediation-the-logs-you-need-before-the-fix-exists</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://slo-education.com.au/blog/2026-12-12-provenance-is-not-enough-catching-supply-chain-worms-in-ci-cd-telemetry</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://slo-education.com.au/blog/2026-12-12-when-the-attacker-is-an-agent-detecting-machine-speed-intrusions</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://slo-education.com.au/blog/2026-12-12-the-breach-came-through-an-integration-observing-oauth-tokens-and-saas-supply-chains</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://slo-education.com.au/blog/2026-12-12-ransomware-is-an-availability-incident-recovery-slos-and-telemetry-that-survives</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Woolworths, Australia Post and others disclosed breaches in a single fortnight. Learn what bulk data theft looks like in telemetry, and how baselines and canary records catch it early.">
+    <meta name="keywords" content="Woolworths data breach, Australia Post cyber incident, data exfiltration, database observability, canary records, honeytokens, egress monitoring, Notifiable Data Breaches, SRE">
+    <meta property="og:title" content="Australia&#x27;s December Breaches: Seeing Data Leave Before It Appears for Sale - SLO Education Hub">
+    <meta property="og:description" content="Woolworths, Australia Post and others disclosed breaches in a single fortnight. Learn what bulk data theft looks like in telemetry, and how baselines and canary records catch it early.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://slo-education.com.au/blog/2026-12-12-australias-december-breaches-seeing-data-leave-before-it-appears-for-sale">
+    <meta property="article:published_time" content="2026-12-12">
+    <title>Australia&#x27;s December Breaches: Seeing Data Leave Before It Appears for Sale - SLO Education Hub</title>
+    <link rel="stylesheet" href="../style/inter.css">
+    <link rel="stylesheet" href="../style/styles.css">
+    <link rel="stylesheet" href="../style/blog.css">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://slo-education.com.au/blog/2026-12-12-australias-december-breaches-seeing-data-leave-before-it-appears-for-sale">
+</head>
+<body>
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-consent-banner" class="cookie-banner" style="display: none;">
+        <div class="cookie-banner-content">
+            <p>
+                <strong>We value your privacy</strong><br>
+                We use cookies and analytics tools to improve your experience and understand how you use our site.
+                By clicking "Accept", you consent to the use of Google Analytics.
+                <a href="/privacy-policy" style="color: #fff; text-decoration: underline;">Learn more</a>
+            </p>
+            <div class="cookie-banner-buttons">
+                <button id="cookie-accept" class="cookie-btn cookie-accept">Accept</button>
+                <button id="cookie-decline" class="cookie-btn cookie-decline">Decline</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="/">SLO Education</a></h1>
+                <ul class="nav-links"></ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>Australia&#x27;s December Breaches: Seeing Data Leave Before It Appears for Sale</h2>
+                <p class="hero-subtitle">Woolworths, Australia Post and others disclosed breaches in a single fortnight. Learn what bulk data theft looks like in telemetry, and how baselines and canary records catch it early.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <a href="/blog/" class="blog-back-link">← Back to Blog</a>
+                <div class="blog-post-meta">
+                    <span>2026-12-12</span>
+                    <span class="blog-post-tag">Security</span><span class="blog-post-tag">Observability</span><span class="blog-post-tag">Data Engineering</span>
+                </div>
+                <article class="blog-post-content">
+<p>In the first twelve days of December, Australians learned more about cyber security than most would have chosen to. On Friday 4 December, Woolworths <a href="https://www.abc.net.au/news/2026-12-04/woolworths-database-hacked-cyber-criminals/107463078">told the ASX</a> that cyber criminals had accessed a database of about 14 million customer records: names, dates of birth, home addresses, email addresses, phone numbers and Everyday Rewards card numbers. On 8 December, Australia Post <a href="https://www.abc.net.au/news/2026-12-08/australia-post-hack-exposes-data-of-5-million-australians/107477284">disclosed</a> that personal information belonging to about five million customers and 335,000 current and former staff had been accessed. Within days, Wesfarmers reported that at least 70,000 Bunnings customer and supplier records had been accessed, David Jones disclosed a breach of its loyalty program, and the Attorney-General's Department disclosed a breach of its Family Dispute Resolution register.</p>
+<p>This is not a forensic account of any of them, and it should not be read as one. As of 12 December, neither Woolworths nor Australia Post had said publicly how the attackers got in. The Home Affairs Minister said no single source was responsible for the wave, and the head of ASD spoke of "literally hundreds of criminal cyber actors". What is public is the shape of the aftermath, and the aftermath is where the lesson is.</p>
+<p>On 7 December, a seller on a criminal forum <a href="https://www.abc.net.au/news/2026-12-07/woolworths-hack-customer-data-on-dark-web/107468870">advertised</a> what they claimed was the personal data of 10.3 million Woolworths customers, asking between US$100,000 and US$200,000. Customers began reporting scam emails. On 8 December, after identifying "potential unauthorised activity", Woolworths <a href="https://www.abc.net.au/news/2026-12-08/woolworths-shuts-down-website-over-cyber-incident/107475488">took online shopping and its Everyday Rewards program offline</a>, and it was not immediately clear whether that was a second intrusion or a sign the first had not been fully contained.</p>
+<h2>Why: Bulk Theft Is Loud, If Anyone Is Listening</h2>
+<p>An intruder who wants fourteen million records has to read fourteen million rows and move them somewhere else. That is not a subtle act. A pickpocket can work unseen in a crowd, but nobody empties a warehouse without a truck backing up to the loading dock for hours.</p>
+<p>The trouble is that most organisations watch the front door and not the loading dock. Login monitoring is mature: failed passwords, impossible travel, new devices. But CrowdStrike found that 82% of its detections in 2025 were malware-free, carried out with valid credentials and legitimate tools, and Mandiant found that only 52% of intrusions were first detected by the victim. A valid login looks fine at the front door. What does not look fine is what that login does next, and at the data layer, "next" is measured in rows and bytes.</p>
+<figure class="blog-figure">
+<svg viewBox="0 0 480 338" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dt7387759a dd7387759a"><title id="dt7387759a">The exfiltration signal ladder</title><desc id="dd7387759a">Five rungs from the earliest to the latest signal of bulk data theft. A new query shape and a spike in rows read are visible to the organisation within minutes; egress to a new destination within hours. Days later come a listing on a criminal forum and scam messages reaching customers, both visible to outsiders.</desc><rect x="16" y="14" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,14 L21,68" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="39" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Query shape changes</text><text x="36" y="57" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">a service account runs a query it has never run</text><text x="452" y="37" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">minutes</text><rect x="16" y="78" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,78 L21,132" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="103" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Rows read spike</text><text x="36" y="121" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">one identity reads far more than its own baseline</text><text x="452" y="101" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">minutes</text><rect x="16" y="142" width="448" height="54" rx="8" fill="#FBF3E7" stroke="#E0E4E0"/><path d="M21,142 L21,196" stroke="#9A6114" stroke-width="5" stroke-linecap="butt"/><text x="36" y="167" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Egress to a new destination</text><text x="36" y="185" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">bytes leave for somewhere they never go</text><text x="452" y="165" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">hours</text><rect x="16" y="206" width="448" height="54" rx="8" fill="#FAEEED" stroke="#E0E4E0"/><path d="M21,206 L21,260" stroke="#A23B32" stroke-width="5" stroke-linecap="butt"/><text x="36" y="231" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Listed on a criminal forum</text><text x="36" y="249" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">the data is offered for sale</text><text x="452" y="229" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">days</text><rect x="16" y="270" width="448" height="54" rx="8" fill="#FAEEED" stroke="#E0E4E0"/><path d="M21,270 L21,324" stroke="#A23B32" stroke-width="5" stroke-linecap="butt"/><text x="36" y="295" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Scam messages reach customers</text><text x="36" y="313" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">the data is being used against them</text><text x="452" y="293" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">days to weeks</text></svg>
+<figcaption>Each rung down is easier for outsiders to see and costlier to have reached. Aim to alert on the top two.</figcaption>
+</figure>
+<p>Each rung down that ladder is easier for outsiders to see and more expensive to have reached. A new query shape from a service account is a few minutes old and has cost nothing yet. A forum listing is days old, and the data is gone. Scam messages reaching customers mean the data is being used against the people it describes. Everything below is about moving your first alert up to the top two rungs.</p>
+<h2>What: Four Signals at the Data Layer</h2>
+<p><strong>Rows read per identity.</strong> Most databases can report how many rows each session returns, and very few teams chart it. A reporting service account that reads a few thousand rows an hour during business hours and tens of thousands an hour at 3am is an incident, regardless of whether its credentials are valid. Valid credentials are exactly the case this signal exists for.</p>
+<p><strong>Distinct records per session.</strong> Ordinary application traffic touches one customer per request: the customer who is logged in. Bulk theft touches many distinct customers per session. The ratio of distinct customer identifiers to requests is a strong, cheap signal that does not depend on knowing anything about the attacker's tools.</p>
+<p><strong>Query fingerprints.</strong> Database statistics such as PostgreSQL's <code>pg_stat_statements</code> normalise queries into templates. An application account that has run the same thirty templates for a year and suddenly runs an unfiltered <code>SELECT</code> across the customer table has done something new, and new is what you want to hear about.</p>
+<p><strong>Egress by workload and destination.</strong> Data has to leave. Flow logs or an egress proxy show how many bytes each workload sends, and to whom. A database host that starts sending gigabytes to an address it has never contacted, or to a consumer file-sharing service, is the truck at the loading dock.</p>
+<figure class="blog-figure">
+<svg viewBox="0 0 480 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dt8db59996 dd8db59996"><title id="dt8db59996">Rows read per hour by one reporting service account</title><desc id="dd8db59996">A line chart across one day. The account&#x27;s reads follow a business-hours curve inside a shaded normal range, except between about 01:00 and 05:00, when they jump to roughly nine times the daytime peak, drawn in red.</desc><rect x="16" y="8" width="448" height="214" rx="8" fill="#FFFFFF" stroke="#E0E4E0"/><path d="M52,141.0 L464,141.0" stroke="#E0E4E0" stroke-width="1"/><path d="M52,104.0 L464,104.0" stroke="#E0E4E0" stroke-width="1"/><path d="M52,67.0 L464,67.0" stroke="#E0E4E0" stroke-width="1"/><path d="M52,178 L464,178" stroke="#5A5A6E" stroke-width="1"/><rect x="52" y="160.5" width="412" height="15.2" fill="#E9F4EE"/><text x="458" y="154.5" font-size="11.5" fill="#2D6A4F" font-weight="600" text-anchor="end">normal range for this identity</text><path d="M52.0,173.8 L69.9,174.2" fill="none" stroke="#2D6A4F" stroke-width="2.5" stroke-linejoin="round"/><path d="M141.6,174.6 L159.5,174.2 L177.4,171.9 L195.3,168.1 L213.2,165.4 L231.1,163.9 L249.0,163.2 L267.0,164.3 L284.9,164.7 L302.8,163.5 L320.7,162.8 L338.6,164.3 L356.5,166.6 L374.4,169.2 L392.3,171.1 L410.3,172.3 L428.2,173.1 L446.1,173.4 L464.0,173.8" fill="none" stroke="#2D6A4F" stroke-width="2.5" stroke-linejoin="round"/><path d="M69.9,174.2 L87.8,94.3 L105.7,41.0 L123.7,60.0 L141.6,174.6" fill="none" stroke="#A23B32" stroke-width="3" stroke-linejoin="round"/><text x="115.7" y="45.0" font-size="12" fill="#A23B32" font-weight="600" text-anchor="start">03:00, 9× its daytime peak</text><text x="52" y="200" font-size="11.5" fill="#5A5A6E" font-weight="400" text-anchor="start">00:00</text><text x="258.0" y="200" font-size="11.5" fill="#5A5A6E" font-weight="400" text-anchor="middle">12:00</text><text x="464" y="200" font-size="11.5" fill="#5A5A6E" font-weight="400" text-anchor="end">23:00</text><text x="34" y="104.0" font-size="11.5" fill="#5A5A6E" font-weight="400" text-anchor="middle" transform="rotate(-90 34 104.0)">rows read per hour</text></svg>
+<figcaption>Valid credentials, abnormal volume. A per-identity baseline sees what login monitoring cannot.</figcaption>
+</figure>
+<p>Notice what that alert does not need. It does not need the attacker's tools, their infrastructure or the way they got in. It needs one baseline per identity and the discipline to compare against it. That is why data-layer signals age well: the ways in change every quarter, but stealing millions of rows still means reading millions of rows.</p>
+<h2>How: Instrument the Loading Dock</h2>
+<p><strong>Turn on the audit you already own.</strong> Database audit logging (pgaudit for PostgreSQL, or the native audit in managed cloud databases), query statistics, object storage access logs and network flow logs usually exist, and are usually switched off or unread. Route them through the same <a href="https://slo-education.com.au/blog/2026-05-11-opentelemetry-in-production-practical-lessons-for-sre-success">OpenTelemetry Collector</a> as your application telemetry, so they share timestamps, service names and resource attributes. Correlation is the point: the alert should arrive with the identity, the query and the host already joined.</p>
+<p><strong>Put row counts on your spans.</strong> Database client spans already record the operation and the table. Adding the number of rows returned turns your tracing backend into a data-access audit for little extra cost, and it links any anomaly back to the request, user and deployment that caused it, the same move <a href="https://slo-education.com.au/blog/2026-08-28-from-spike-to-span-linking-metrics-logs-and-traces-with-exemplars">exemplars</a> make between a metric spike and a span.</p>
+<p><strong>Alert on sustained deviation, not single spikes.</strong> Month-end reports and backfills are real, and they will page you if you alert on every spike. Borrow the multi-window pattern from <a href="https://slo-education.com.au/blog/2026-08-10-burn-rate-alerts-catch-slo-breaches-before-they-land">burn rate alerting</a>: page when both a short window and a longer one exceed an identity's baseline by a wide margin, and give known batch identities their own baselines rather than blanket exemptions. An exemption is a door you have agreed never to look at.</p>
+<p><strong>Seed canary records.</strong> Add a handful of fictitious customers to each production store, each with an email address, phone number and loyalty number that exists nowhere else and is monitored. Nobody legitimate will ever contact them. The first email, text or call to one of those identities means the record has left your systems, and it tells you which store it left from. It turns "customers are reporting scam emails" from something you read in the news into something that pages your on-call engineer, often days earlier.</p>
+<figure class="blog-figure">
+<svg viewBox="0 0 480 428" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dt8ac3d0e8 dd8ac3d0e8"><title id="dt8ac3d0e8">How a canary record turns a complaint into an alert</title><desc id="dd8ac3d0e8">Five steps from top to bottom: seed fictitious customer records with unique, monitored contact details; watch every channel; raise an alert on any contact; scope which store held the record and who read it; then contain and notify.</desc><defs><marker id="arw8ac3d0e8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2D6A4F"/></marker></defs><rect x="16" y="14" width="448" height="56" rx="8" fill="#E9F4EE" stroke="#2D6A4F" stroke-opacity="0.45"/><text x="34" y="38" font-size="15" fill="#1B4332" font-weight="600" text-anchor="start">Seed canary records</text><text x="34" y="57" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">fictitious customers with unique, monitored details</text><path d="M240.0,70 L240.0,96" stroke="#2D6A4F" stroke-width="2" marker-end="url(#arw8ac3d0e8)"/><rect x="16" y="100" width="448" height="56" rx="8" fill="#E9F4EE" stroke="#2D6A4F" stroke-opacity="0.45"/><text x="34" y="124" font-size="15" fill="#1B4332" font-weight="600" text-anchor="start">Watch every channel</text><text x="34" y="143" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">inboxes, phone numbers, loyalty and API lookups</text><path d="M240.0,156 L240.0,182" stroke="#2D6A4F" stroke-width="2" marker-end="url(#arw8ac3d0e8)"/><rect x="16" y="186" width="448" height="56" rx="8" fill="#FBF3E7" stroke="#9A6114" stroke-opacity="0.45"/><text x="34" y="210" font-size="15" fill="#1B4332" font-weight="600" text-anchor="start">Any contact raises an alert</text><text x="34" y="229" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">nobody legitimate will ever use these details</text><path d="M240.0,242 L240.0,268" stroke="#2D6A4F" stroke-width="2" marker-end="url(#arw8ac3d0e8)"/><rect x="16" y="272" width="448" height="56" rx="8" fill="#EDF3F8" stroke="#2C6E9B" stroke-opacity="0.45"/><text x="34" y="296" font-size="15" fill="#1B4332" font-weight="600" text-anchor="start">Scope the leak</text><text x="34" y="315" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">which store held that record, and who read it</text><path d="M240.0,328 L240.0,354" stroke="#2D6A4F" stroke-width="2" marker-end="url(#arw8ac3d0e8)"/><rect x="16" y="358" width="448" height="56" rx="8" fill="#FAEEED" stroke="#A23B32" stroke-opacity="0.45"/><text x="34" y="382" font-size="15" fill="#1B4332" font-weight="600" text-anchor="start">Contain and notify</text><text x="34" y="401" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">revoke, rotate, and start the disclosure clock</text></svg>
+<figcaption>A canary record moves detection from a customer&#x27;s inbox to your pager, often days earlier.</figcaption>
+</figure>
+<p>Canary records need a little care. Keep them out of marketing campaigns, analytics extracts and test fixtures, or your own systems will trip them, and tell the teams who clean customer data why these customers must never be merged or deleted. A canary that fires on a newsletter is noise. One that fires on a scam text is the earliest outside confirmation you are likely to get.</p>
+<p><strong>Verify containment with telemetry.</strong> Whatever happened on 8 December, the general lesson from a second wave of "potential unauthorised activity" is one SREs will recognise: a fix you cannot verify is a fix you cannot trust. If your telemetry can show which identities, tables and egress paths are clean, you can contain surgically. If it cannot, the only safe move left is to switch whole channels off, and that is an availability incident in its own right, which is where the <a href="https://slo-education.com.au/blog/2026-12-12-ransomware-is-an-availability-incident-recovery-slos-and-telemetry-that-survives">last article in this series</a> picks up.</p>
+<p><strong>Scope fast, because the disclosure clock is running.</strong> Australia Post said it identified the intrusion on 4 December and disclosed it on 8 December, and the federal government is examining how the breach was reported. Under the Notifiable Data Breaches scheme, an organisation that suspects an eligible breach has up to 30 days to assess it, and must notify affected people as soon as practicable once it has reasonable grounds to believe one has occurred. Telemetry that records which records each identity read lets you answer "whose data?" in hours. Without it, the honest answer is "possibly everyone's", and that is the notification you will end up sending.</p>
+<h2>The Lesson Is Not About Retailers</h2>
+<p>None of this is specific to supermarkets or postal services. Any organisation that holds customer data at scale has a loading dock, and most have never pointed a camera at it. This month's breaches will be investigated for months, and their root causes may turn out to be ordinary: a stolen password, an unpatched server, a convincing phone call. The detection lesson does not depend on which. However an intruder gets in, the data still has to come out, and coming out is the loudest thing they do.</p>
+<p>The <a href="https://slo-education.com.au/blog/2026-12-12-seconds-to-break-out-days-to-notice-security-is-now-an-observability-problem">first article in this series</a> makes the case for running detection as a service with SLOs. A data-access objective is a good one to adopt first, because it targets the one step every data theft has in common: for example, 95% of sustained bulk reads by any identity are in front of a human within 15 minutes. If the third rung of the ladder is the earliest place you would notice today, that objective tells you exactly what to build next.</p>
+                </article>
+                <p class="blog-ai-notice"><strong>This article was generated with the help of AI.</strong></p>
+            </div>
+        </section>
+
+        <div id="resources-section"></div>
+    </main>
+
+    <footer></footer>
+
+    <!-- Cookie Consent & Analytics Script -->
+    <script>
+        const CONSENT_KEY = 'slo-education-analytics-consent';
+        const consentBanner = document.getElementById('cookie-consent-banner');
+        const acceptBtn = document.getElementById('cookie-accept');
+        const declineBtn = document.getElementById('cookie-decline');
+
+        function checkConsent() {
+            const consent = localStorage.getItem(CONSENT_KEY);
+            if (consent === null) {
+                consentBanner.style.display = 'block';
+            } else if (consent === 'accepted') {
+                initializeAnalytics();
+            }
+        }
+
+        function initializeAnalytics() {
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=G-0XTFS0T3Y0';
+            document.head.appendChild(script);
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function(){ dataLayer.push(arguments); };
+            window.gtag('js', new Date());
+            window.gtag('config', 'G-0XTFS0T3Y0', { 'anonymize_ip': true });
+        }
+
+        acceptBtn.addEventListener('click', function() {
+            localStorage.setItem(CONSENT_KEY, 'accepted');
+            consentBanner.style.display = 'none';
+            initializeAnalytics();
+        });
+
+        declineBtn.addEventListener('click', function() {
+            localStorage.setItem(CONSENT_KEY, 'declined');
+            consentBanner.style.display = 'none';
+        });
+
+        checkConsent();
+    </script>
+
+    <script src="../scripts/menu.js"></script>
+    <script src="../scripts/resources.js" defer></script>
+    <script src="../scripts/footer.js" defer></script>
+</body>
+</html>
