@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Exploits are now the top way in, and they start before fixes ship. Use telemetry to find exposure fast, verify mitigations continuously and prove a patched server is actually clean.">
+    <meta name="keywords" content="zero-day, vulnerability exploitation, Exchange Server CVE-2026-145693, .NET Framework CVE-2026-142748, ASD alert, exposure window, synthetic monitoring, log retention, machine keys, SRE">
+    <meta property="og:title" content="Patching Is Not Remediation: The Logs You Need Before the Fix Exists - SLO Education Hub">
+    <meta property="og:description" content="Exploits are now the top way in, and they start before fixes ship. Use telemetry to find exposure fast, verify mitigations continuously and prove a patched server is actually clean.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://slo-education.com.au/blog/2026-12-12-patching-is-not-remediation-the-logs-you-need-before-the-fix-exists">
+    <meta property="article:published_time" content="2026-12-12">
+    <title>Patching Is Not Remediation: The Logs You Need Before the Fix Exists - SLO Education Hub</title>
+    <link rel="stylesheet" href="../style/inter.css">
+    <link rel="stylesheet" href="../style/styles.css">
+    <link rel="stylesheet" href="../style/blog.css">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://slo-education.com.au/blog/2026-12-12-patching-is-not-remediation-the-logs-you-need-before-the-fix-exists">
+</head>
+<body>
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-consent-banner" class="cookie-banner" style="display: none;">
+        <div class="cookie-banner-content">
+            <p>
+                <strong>We value your privacy</strong><br>
+                We use cookies and analytics tools to improve your experience and understand how you use our site.
+                By clicking "Accept", you consent to the use of Google Analytics.
+                <a href="/privacy-policy" style="color: #fff; text-decoration: underline;">Learn more</a>
+            </p>
+            <div class="cookie-banner-buttons">
+                <button id="cookie-accept" class="cookie-btn cookie-accept">Accept</button>
+                <button id="cookie-decline" class="cookie-btn cookie-decline">Decline</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="/">SLO Education</a></h1>
+                <ul class="nav-links"></ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>Patching Is Not Remediation: The Logs You Need Before the Fix Exists</h2>
+                <p class="hero-subtitle">Exploits are now the top way in, and they start before fixes ship. Use telemetry to find exposure fast, verify mitigations continuously and prove a patched server is actually clean.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <a href="/blog/" class="blog-back-link">← Back to Blog</a>
+                <div class="blog-post-meta">
+                    <span>2026-12-12</span>
+                    <span class="blog-post-tag">Security</span><span class="blog-post-tag">Incident Management</span><span class="blog-post-tag">Observability</span>
+                </div>
+                <article class="blog-post-content">
+<p>On Thursday 10 December, ASD's Australian Cyber Security Centre issued a <a href="https://www.cyber.gov.au/alert/critical-vulnerability-in-microsoft-net-framework">critical alert</a>: a vulnerability in Microsoft's .NET Framework, CVE-2026-142748, was being actively exploited against Australian organisations. It affects Windows servers hosting ASP.NET applications on the .NET Framework, and can let an unauthenticated attacker run code with a specially crafted request. The advice was to patch, followed by a sentence that deserves to be framed above every operations desk: patching will not remediate an already compromised system. Review your logs. Rotate your machine keys.</p>
+<p>The next day, a <a href="https://www.cyber.gov.au/alert/further-critical-vulnerabilities-in-microsoft-web-applications">second alert</a> added two more flaws in Microsoft's web server stack, one of which can expose those same machine keys. The advice was the same, with one addition: if you find anything suspicious, preserve the forensic evidence. Days earlier, Microsoft had disclosed CVE-2026-145693, an actively exploited flaw in Outlook on the web for Exchange Server, and shipped no patch at all. It <a href="https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588">offered a mitigation instead</a>, with a permanent fix to follow, and CISA added the flaw to its <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">Known Exploited Vulnerabilities Catalog</a> with an instruction to apply and verify that mitigation.</p>
+<p>Read those advisories together and a pattern emerges. The fix is not the end of the incident; it is the middle of it. The parts before the fix and after it both run on telemetry.</p>
+<h2>Why: The Patch Window Is the Wrong Unit</h2>
+<p>Verizon's <a href="https://www.verizon.com/business/resources/reports/dbir/">2026 Data Breach Investigations Report</a> found that exploitation of vulnerabilities has overtaken stolen credentials as the most common way attackers get in. It also measured how slowly the door closes: only 26% of the critical vulnerabilities in CISA's catalogue were fully remediated in 2025, down from 38% the year before, and the median time to full remediation rose from 32 days to 43. Mandiant's <a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026">M-Trends 2026</a> estimates the mean time to exploit at minus seven days. On average, exploitation now begins about a week before a fix exists.</p>
+<p>Patching is like changing the locks after a break-in. You must do it, but it does nothing about the copy of the key that was already cut, or the person already inside. Machine keys are a literal case. ASP.NET uses them to sign and validate the state it hands to browsers, and an attacker who steals them can forge requests the server will trust, whether or not the original hole has since been patched. The industry learned this in July 2025, when attackers exploiting on-premises SharePoint stole machine keys and Microsoft's guidance was to rotate them after patching. ASD's advice this week is the same lesson, delivered before the damage rather than after it.</p>
+<p>So the honest unit is not the patch window. It is the exposure window: from the moment a weakness becomes exploitable to the moment you have shown, with evidence, that you are both fixed and clean.</p>
+<figure class="blog-figure">
+<svg viewBox="0 0 480 338" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dtf6c90221 ddf6c90221"><title id="dtf6c90221">The exposure window, not the patch window</title><desc id="ddf6c90221">Five bands in time order. Exploitation begins, on average, about a week before any fix exists. An advisory is published at day zero. A mitigation should be verified on every exposed host within hours. Full patch deployment took a median of 43 days in 2025. The window only closes when a retrospective hunt has searched the logs back past the first exploitation.</desc><rect x="16" y="14" width="448" height="54" rx="8" fill="#FAEEED" stroke="#E0E4E0"/><path d="M21,14 L21,68" stroke="#A23B32" stroke-width="5" stroke-linecap="butt"/><text x="36" y="39" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Exploitation begins</text><text x="36" y="57" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">on average, about a week before any fix exists</text><text x="452" y="37" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">day −7</text><rect x="16" y="78" width="448" height="54" rx="8" fill="#FBF3E7" stroke="#E0E4E0"/><path d="M21,78 L21,132" stroke="#9A6114" stroke-width="5" stroke-linecap="butt"/><text x="36" y="103" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Advisory published</text><text x="36" y="121" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">the vendor, CISA or ASD names the flaw</text><text x="452" y="101" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">day 0</text><rect x="16" y="142" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,142 L21,196" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="167" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Mitigation verified</text><text x="36" y="185" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">a probe proves it is live on every exposed host</text><text x="452" y="165" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">hours</text><rect x="16" y="206" width="448" height="54" rx="8" fill="#FBF3E7" stroke="#E0E4E0"/><path d="M21,206 L21,260" stroke="#9A6114" stroke-width="5" stroke-linecap="butt"/><text x="36" y="231" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Patch fully deployed</text><text x="36" y="249" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">the median took 43 days in 2025</text><text x="452" y="229" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">day 43</text><rect x="16" y="270" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,270 L21,324" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="295" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Retro-hunt complete</text><text x="36" y="313" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">logs searched back past the first exploitation</text><text x="452" y="293" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">window closes</text></svg>
+<figcaption>The window opens before the advisory, and closes only when someone has looked backwards.</figcaption>
+</figure>
+<h2>What: Three Jobs Only Telemetry Can Do</h2>
+<p><strong>Find the exposure in minutes.</strong> The first question after any advisory is "where do we run this?", and most organisations answer it from a spreadsheet or a configuration database that was accurate once. Your observability agents already know the answer. Resource attributes on every span and metric (service name, host, operating system, runtime and version), plus process discovery on each host, can tell you which servers host ASP.NET on the .NET Framework, or which Exchange build faces the internet, from live data. An inventory you can query in five minutes beats one you assemble over a day, because the day is part of the exposure. Live data has a second advantage: it finds the servers nobody listed, such as the forgotten test box or the intranet that arrived with an acquisition.</p>
+<p><strong>Verify the mitigation continuously.</strong> "Apply and verify" is SRE language, and it is the right instinct. A mitigation is a configuration change, and configuration drifts: a server is rebuilt from an old image, an update resets a rule, a new node joins a pool without it. Microsoft notes that its Exchange mitigation depends on the browser's Content Security Policy support, which is why sessions in Internet Explorer mode are not protected. A synthetic probe that requests a page from every exposed server and asserts that the mitigation's security header is present turns "we applied it" into a signal that pages the moment it stops being true. Treat it like any other objective: every exposed host verified, every five minutes, until the permanent fix is deployed.</p>
+<p><strong>Hunt backwards, then prove clean.</strong> If exploitation began a week before the advisory, the logs that matter were written before anyone knew to look at them. That only works if they were collected and kept. The <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-234a">joint ASD and CISA logging guidance</a> lists the essentials for exactly this moment: process creation with command lines, PowerShell script block logging, and centralised storage that protects the logs' integrity. It also explains why retention matters, noting that discovering an incident can take up to 18 months. Mandiant's advice, after seeing dwell times of nearly 400 days, is to keep them well beyond the common 90.</p>
+<figure class="blog-figure">
+<svg viewBox="0 0 480 338" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dta945b7b6 dda945b7b6"><title id="dta945b7b6">What compromise looks like on a Windows web server</title><desc id="dda945b7b6">Five post-exploitation signals on a Windows web server: the web worker process starting a shell or script host; a page nobody deployed appearing in a web root; requests to paths the server has never served; new outbound connections from the web server; and bursts of view state validation failures.</desc><rect x="16" y="14" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,14 L21,68" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="39" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Process</text><text x="36" y="57" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">the web worker process starts a shell or script host</text><text x="452" y="37" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">w3wp.exe</text><rect x="16" y="78" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,78 L21,132" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="103" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">File</text><text x="36" y="121" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">a page nobody deployed appears in a web root</text><text x="452" y="101" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">new .aspx</text><rect x="16" y="142" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,142 L21,196" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="167" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Request</text><text x="36" y="185" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">POSTs to a path the server has never served</text><text x="452" y="165" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">first seen</text><rect x="16" y="206" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,206 L21,260" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="231" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Network</text><text x="36" y="249" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">the web server opens a new outbound connection</text><text x="452" y="229" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">new destination</text><rect x="16" y="270" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,270 L21,324" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="295" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Keys</text><text x="36" y="313" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">a burst of view state validation failures</text><text x="452" y="293" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">forged requests</text></svg>
+<figcaption>None of these needs a signature for this week&#x27;s exploit. They are what compromise looks like afterwards.</figcaption>
+</figure>
+<p>None of those signals needs a signature for the specific exploit. They describe what compromise looks like afterwards, which is why they keep working when next week's advisory names a different component. The last row deserves a sentence of its own. ASP.NET records view state validation failures in the Windows event log. Before any keys are stolen, a burst of failures can be someone guessing. After you rotate the keys, a burst of failures is what an attacker who still holds the old ones looks like at the moment they stop working. Either way, it is worth a page.</p>
+<h2>How: A Runbook Shape for the Next Advisory</h2>
+<p>The specifics change every week. The shape of a good response does not, which makes it a candidate for a rehearsed runbook rather than an improvised one.</p>
+<figure class="blog-figure">
+<svg viewBox="0 0 480 318" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dt6c7a0ac1 dd6c7a0ac1"><title id="dt6c7a0ac1">A runbook shape for the next critical advisory</title><desc id="dd6c7a0ac1">Six steps. In the first hour, query live inventory for exposure and open an incident with a named owner. On day one, mitigate and verify with probes, raise detection sensitivity and freeze log expiry on exposed hosts. Before closing, hunt back past the advisory date. After patching, rotate keys and compare behaviour against baselines.</desc><rect x="16" y="14" width="448" height="40" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,14 L21,54" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="39" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Query live inventory for exposure</text><text x="452" y="39" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">hour 1</text><rect x="16" y="64" width="448" height="40" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,64 L21,104" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="89" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Open an incident, name an owner</text><text x="452" y="89" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">hour 1</text><rect x="16" y="114" width="448" height="40" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,114 L21,154" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="139" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Mitigate, then verify with probes</text><text x="452" y="139" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">day 1</text><rect x="16" y="164" width="448" height="40" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,164 L21,204" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="189" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Raise detection, freeze log expiry</text><text x="452" y="189" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">day 1</text><rect x="16" y="214" width="448" height="40" rx="8" fill="#EDF3F8" stroke="#E0E4E0"/><path d="M21,214 L21,254" stroke="#2C6E9B" stroke-width="5" stroke-linecap="butt"/><text x="36" y="239" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Hunt back past the advisory date</text><text x="452" y="239" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">before closing</text><rect x="16" y="264" width="448" height="40" rx="8" fill="#EDF3F8" stroke="#E0E4E0"/><path d="M21,264 L21,304" stroke="#2C6E9B" stroke-width="5" stroke-linecap="butt"/><text x="36" y="289" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Rotate keys, then compare baselines</text><text x="452" y="289" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">after patch</text></svg>
+<figcaption>The advisory changes every week. The shape of the response should not.</figcaption>
+</figure>
+<p><strong>Treat a critical advisory that affects you as an incident.</strong> Give it a commander, a channel and a timeline, using the same <a href="https://slo-education.com.au/incident-management">incident process</a> you use for outages. The work is time-boxed, cross-team and full of decisions under uncertainty, which is exactly what that process is for.</p>
+<p><strong>Measure the exposure window as an SLI.</strong> Track the time from advisory to verified mitigation on every exposed host, and separately the time from advisory to a completed retro-hunt. Set objectives: for anything in CISA's catalogue that you run on the internet, 24 hours to verified mitigation is a reasonable starting target. Review every miss in a <a href="https://slo-education.com.au/blog/2026-08-17-post-incident-reviews-that-fix-systems-not-people">blameless post-incident review</a>. Verizon's 43-day median is the number to beat, not the number to aim for.</p>
+<p><strong>Freeze deletion on exposed hosts.</strong> The moment a host is in scope, extend its log retention and suspend any lifecycle rule that would expire evidence. Storage is cheap next to an investigation that discovers its evidence was deleted on schedule last Tuesday.</p>
+<p><strong>Record what you could not see.</strong> A retro-hunt has three possible answers, not two: clean, compromised and unknown. A host whose logs go back three days, or that never shipped process events, is unknown, and it belongs in the incident timeline as unknown rather than quietly counted as clean. Treat unknown hosts as suspect: rotate their secrets, rebuild them if you can, and close the collection gap before the next advisory. The count of unknowns is also the most persuasive evidence you will ever have for a retention budget.</p>
+<p><strong>Rotate, then compare.</strong> After patching, rotate every secret the flaw could have exposed (machine keys first, for this week's alerts) and compare process, file and network behaviour against the baseline from before the advisory. A server that behaves the way it did last month, with new keys and a new patch, is a server you can close the ticket on. One that does not is a server you rebuild.</p>
+<h2>Fixed and Clean Are Different Claims</h2>
+<p>A patch makes a server fixed. Only evidence makes it clean. SREs draw the same distinction between "the deploy succeeded" and "the service is healthy": one is an event, the other is a measurement, and only the second is worth reporting upwards. This week's advisories are unusually explicit about it, which makes them a good prompt to check whether your telemetry could support the claim.</p>
+<p>It is also worth being honest about the limits. No amount of logging makes an unpatched server safe, and a team that treats monitoring as a substitute for patching has the order of operations backwards. Telemetry earns its keep in the gap the patch cannot cover: the week before it existed, and the question of what happened in between. The <a href="https://slo-education.com.au/blog/2026-12-12-seconds-to-break-out-days-to-notice-security-is-now-an-observability-problem">first article in this series</a> sets out how to measure detection as a service; the exposure window is a natural second objective to sit beside it, and the <a href="https://slo-education.com.au/blog/2026-12-12-australias-december-breaches-seeing-data-leave-before-it-appears-for-sale">signals at the data layer</a> are what you will search first if the answer to "were we hit?" turns out to be yes.</p>
+                </article>
+                <p class="blog-ai-notice"><strong>This article was generated with the help of AI.</strong></p>
+            </div>
+        </section>
+
+        <div id="resources-section"></div>
+    </main>
+
+    <footer></footer>
+
+    <!-- Cookie Consent & Analytics Script -->
+    <script>
+        const CONSENT_KEY = 'slo-education-analytics-consent';
+        const consentBanner = document.getElementById('cookie-consent-banner');
+        const acceptBtn = document.getElementById('cookie-accept');
+        const declineBtn = document.getElementById('cookie-decline');
+
+        function checkConsent() {
+            const consent = localStorage.getItem(CONSENT_KEY);
+            if (consent === null) {
+                consentBanner.style.display = 'block';
+            } else if (consent === 'accepted') {
+                initializeAnalytics();
+            }
+        }
+
+        function initializeAnalytics() {
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=G-0XTFS0T3Y0';
+            document.head.appendChild(script);
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function(){ dataLayer.push(arguments); };
+            window.gtag('js', new Date());
+            window.gtag('config', 'G-0XTFS0T3Y0', { 'anonymize_ip': true });
+        }
+
+        acceptBtn.addEventListener('click', function() {
+            localStorage.setItem(CONSENT_KEY, 'accepted');
+            consentBanner.style.display = 'none';
+            initializeAnalytics();
+        });
+
+        declineBtn.addEventListener('click', function() {
+            localStorage.setItem(CONSENT_KEY, 'declined');
+            consentBanner.style.display = 'none';
+        });
+
+        checkConsent();
+    </script>
+
+    <script src="../scripts/menu.js"></script>
+    <script src="../scripts/resources.js" defer></script>
+    <script src="../scripts/footer.js" defer></script>
+</body>
+</html>

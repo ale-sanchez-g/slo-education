@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Attackers now move in seconds with valid credentials and trusted tools. Read 2026&#x27;s breach reports like an SRE and run detection as a service with SLIs, SLOs and an error budget.">
+    <meta name="keywords" content="security observability, dwell time, breakout time, detection SLO, OpenTelemetry, SIEM, M-Trends 2026, DBIR 2026, CrowdStrike Global Threat Report, SRE">
+    <meta property="og:title" content="Seconds to Break Out, Days to Notice: Security Is Now an Observability Problem - SLO Education Hub">
+    <meta property="og:description" content="Attackers now move in seconds with valid credentials and trusted tools. Read 2026&#x27;s breach reports like an SRE and run detection as a service with SLIs, SLOs and an error budget.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://slo-education.com.au/blog/2026-12-12-seconds-to-break-out-days-to-notice-security-is-now-an-observability-problem">
+    <meta property="article:published_time" content="2026-12-12">
+    <title>Seconds to Break Out, Days to Notice: Security Is Now an Observability Problem - SLO Education Hub</title>
+    <link rel="stylesheet" href="../style/inter.css">
+    <link rel="stylesheet" href="../style/styles.css">
+    <link rel="stylesheet" href="../style/blog.css">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://slo-education.com.au/blog/2026-12-12-seconds-to-break-out-days-to-notice-security-is-now-an-observability-problem">
+</head>
+<body>
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-consent-banner" class="cookie-banner" style="display: none;">
+        <div class="cookie-banner-content">
+            <p>
+                <strong>We value your privacy</strong><br>
+                We use cookies and analytics tools to improve your experience and understand how you use our site.
+                By clicking "Accept", you consent to the use of Google Analytics.
+                <a href="/privacy-policy" style="color: #fff; text-decoration: underline;">Learn more</a>
+            </p>
+            <div class="cookie-banner-buttons">
+                <button id="cookie-accept" class="cookie-btn cookie-accept">Accept</button>
+                <button id="cookie-decline" class="cookie-btn cookie-decline">Decline</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="/">SLO Education</a></h1>
+                <ul class="nav-links"></ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>Seconds to Break Out, Days to Notice: Security Is Now an Observability Problem</h2>
+                <p class="hero-subtitle">Attackers now move in seconds with valid credentials and trusted tools. Read 2026&#x27;s breach reports like an SRE and run detection as a service with SLIs, SLOs and an error budget.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <a href="/blog/" class="blog-back-link">← Back to Blog</a>
+                <div class="blog-post-meta">
+                    <span>2026-12-12</span>
+                    <span class="blog-post-tag">Security</span><span class="blog-post-tag">Observability</span><span class="blog-post-tag">SLOs</span>
+                </div>
+                <article class="blog-post-content">
+<p>The fastest eCrime breakout CrowdStrike observed in 2025 took 27 seconds: the time between an intruder's first foothold and their first move onto another machine. The median time it took an organisation to discover an intrusion, according to Mandiant, was 14 days.</p>
+<p>Put those two numbers side by side and this year's security news stops looking like a list of unrelated breaches. It looks like a latency problem. The attacker's loop runs in seconds; the defender's runs in days. It is a shop whose cameras record to a tape somebody reviews once a fortnight, while the shoplifter is in and out in under half a minute.</p>
+<p>Latency is a problem SREs know how to measure, budget and shrink. This is the first of seven articles applying that discipline to the security stories of 2026, and it starts with what the year's big reports say when you read them together.</p>
+<h2>Why: The 2026 Reports, Read Together</h2>
+<p>Annual threat reports are usually read one at a time, each for its own headline. Read side by side, they make three points that reinforce each other.</p>
+<p><strong>Attackers got faster.</strong> CrowdStrike's <a href="https://www.crowdstrike.com/en-us/press-releases/2026-crowdstrike-global-threat-report/">2026 Global Threat Report</a> puts the average eCrime breakout at 29 minutes, 65% faster than the year before, and describes an intrusion in which data began leaving within four minutes of initial access. Mandiant's <a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026">M-Trends 2026</a> found that the median gap between an initial access event and its hand-off to a second criminal group fell from more than eight hours in 2022 to 22 seconds in 2025. Access to your network is now bought, sold and passed along by machine.</p>
+<p><strong>Defenders did not.</strong> Mandiant's global median dwell time rose from 11 days to 14. IBM's <a href="https://www.ibm.com/reports/data-breach">Cost of a Data Breach Report 2026</a> found organisations took a mean of 183 days to identify a breach and a further 64 to contain it: 247 days in all, reversing five years of slow improvement, at a global average cost of nearly US$5 million. And only 52% of the intrusions Mandiant investigated were first detected by the victim. The rest heard about it from someone else.</p>
+<p><strong>Attackers increasingly look like your own users.</strong> CrowdStrike reports that 82% of its detections were malware-free: intruders used valid credentials and the administration tools already installed. Exploits were the most common way in for the sixth year running, at 32% of Mandiant's intrusions, and Verizon's <a href="https://www.verizon.com/business/resources/reports/dbir/">2026 Data Breach Investigations Report</a> found that exploitation has now overtaken stolen credentials as the top initial access vector. Second in Mandiant's data, at 11%, was voice phishing: a person on the phone, pretending to be IT.</p>
+<figure class="blog-figure">
+<svg viewBox="0 0 480 402" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dt7d4fedf0 dd7d4fedf0"><title id="dt7d4fedf0">Two clocks: attacker speed against defender speed in 2026&#x27;s breach reports</title><desc id="dd7d4fedf0">Six bands from fastest to slowest. Attacker measures in red and amber: a 22-second median hand-off of access between criminal groups, a 27-second fastest breakout, four minutes from access to exfiltration in one intrusion, and a 29-minute average breakout. Defender measures in blue: a 14-day median dwell time and a 183-day mean time to identify a breach.</desc><rect x="16" y="14" width="448" height="54" rx="8" fill="#FAEEED" stroke="#E0E4E0"/><path d="M21,14 L21,68" stroke="#A23B32" stroke-width="5" stroke-linecap="butt"/><text x="36" y="39" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">22 seconds</text><text x="36" y="57" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">access handed to a second criminal group (median)</text><text x="452" y="37" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">Mandiant</text><rect x="16" y="78" width="448" height="54" rx="8" fill="#FAEEED" stroke="#E0E4E0"/><path d="M21,78 L21,132" stroke="#A23B32" stroke-width="5" stroke-linecap="butt"/><text x="36" y="103" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">27 seconds</text><text x="36" y="121" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">the fastest eCrime breakout recorded in 2025</text><text x="452" y="101" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">CrowdStrike</text><rect x="16" y="142" width="448" height="54" rx="8" fill="#FAEEED" stroke="#E0E4E0"/><path d="M21,142 L21,196" stroke="#A23B32" stroke-width="5" stroke-linecap="butt"/><text x="36" y="167" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">4 minutes</text><text x="36" y="185" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">from initial access to data leaving, in one intrusion</text><text x="452" y="165" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">CrowdStrike</text><rect x="16" y="206" width="448" height="54" rx="8" fill="#FBF3E7" stroke="#E0E4E0"/><path d="M21,206 L21,260" stroke="#9A6114" stroke-width="5" stroke-linecap="butt"/><text x="36" y="231" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">29 minutes</text><text x="36" y="249" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">the average eCrime breakout</text><text x="452" y="229" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">CrowdStrike</text><rect x="16" y="270" width="448" height="54" rx="8" fill="#EDF3F8" stroke="#E0E4E0"/><path d="M21,270 L21,324" stroke="#2C6E9B" stroke-width="5" stroke-linecap="butt"/><text x="36" y="295" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">14 days</text><text x="36" y="313" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">median time before an intrusion is detected</text><text x="452" y="293" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">Mandiant</text><rect x="16" y="334" width="448" height="54" rx="8" fill="#EDF3F8" stroke="#E0E4E0"/><path d="M21,334 L21,388" stroke="#2C6E9B" stroke-width="5" stroke-linecap="butt"/><text x="36" y="359" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">183 days</text><text x="36" y="377" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">mean time to identify a breach</text><text x="452" y="357" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">IBM</text></svg>
+<figcaption>Seconds and minutes on one side, days and months on the other. Closing that gap is a latency problem.</figcaption>
+</figure>
+<p>That last point matters most to anyone who runs a monitoring stack. Most security tooling was built to recognise bad things: a malware signature, a known-bad domain, a blocked port. When the intruder logs in with a real password and runs the same PowerShell your administrators run, there is no bad thing to recognise. There is only behaviour that is unusual for this identity, at this hour, against this system. Recognising unusual behaviour against a baseline is not a niche security skill. It is the working definition of observability.</p>
+<h2>What: The Tooling Is Converging Because the Problem Has</h2>
+<p>The market noticed before most organisation charts did. In January, Palo Alto Networks <a href="https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-completes-chronosphere-acquisition-unifying">completed its acquisition of Chronosphere</a>, an observability company, and said Chronosphere's telemetry pipeline would sit at the centre of its security operations platform. In May, OpenTelemetry <a href="https://www.cncf.io/announcements/2026/05/21/cloud-native-computing-foundation-announces-opentelemetrys-graduation-solidifying-status-as-the-de-facto-observability-standard/">graduated from the CNCF</a>, after a process that included an independent security audit of the Collector. And in Dynatrace's <a href="https://www.dynatrace.com/news/blog/state-of-observability-report-2026-key-insights/">State of Observability 2026</a> survey, 82% of security respondents described their security and observability approach as significantly or fully converged (33% said fully), with shared platforms, data and workflows.</p>
+<p>Treat a vendor survey with the usual caution, but the direction is not in dispute, and the reason is mechanical rather than fashionable. The data a security team needs to catch a malware-free intruder (who called what, from where, how often, and whether that is normal) is the same high-cardinality, context-rich telemetry an SRE team collects to debug a latency regression. Two teams collecting it twice, through two pipelines, with two retention policies and two definitions of a service, is the most expensive way there is to stay blind.</p>
+<figure class="blog-figure">
+<svg viewBox="0 0 480 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dt8bf19974 dd8bf19974"><title id="dt8bf19974">Same telemetry, two sets of questions</title><desc id="dd8bf19974">Two columns. On the left, questions an SRE asks of telemetry: why is checkout slow, which change caused it, is this normal at 3am, and who is affected. On the right, questions a security analyst asks of the same data: why is this account busy, which change let them in, is this normal at 3am, and what did they touch.</desc><rect x="16" y="14" width="218" height="154" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><rect x="16" y="14" width="218" height="34" rx="8" fill="#2D6A4F" fill-opacity="0.16"/><text x="125.0" y="36" font-size="13.5" fill="#2D6A4F" font-weight="700" text-anchor="middle">SRE asks</text><text x="30" y="68" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">• Why is checkout slow?</text><text x="30" y="98" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">• Which change caused it?</text><text x="30" y="128" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">• Is this normal at 3am?</text><text x="30" y="158" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">• Who is affected?</text><rect x="246" y="14" width="218" height="154" rx="8" fill="#EDF3F8" stroke="#E0E4E0"/><rect x="246" y="14" width="218" height="34" rx="8" fill="#2C6E9B" fill-opacity="0.16"/><text x="355.0" y="36" font-size="13.5" fill="#2C6E9B" font-weight="700" text-anchor="middle">Security asks</text><text x="260" y="68" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">• Why is this account busy?</text><text x="260" y="98" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">• Which change let them in?</text><text x="260" y="128" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">• Is this normal at 3am?</text><text x="260" y="158" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">• What did they touch?</text></svg>
+<figcaption>Different questions, the same evidence. The overlap is why the tooling is converging.</figcaption>
+</figure>
+<h2>How: Run Detection as a Service, With SLOs</h2>
+<p>If detection is a latency problem, the SRE toolkit applies almost unchanged. Treat the detection pipeline (sources, collectors, storage, rules and triage) as a service. It has users: the responders. It has an objective: find intruders before they finish. So measure it like any other service, with a small set of <a href="https://slo-education.com.au/blog/2026-09-18-slis-and-slos-what-good-looks-like-in-numbers">SLIs and SLOs</a> everyone agrees on in advance.</p>
+<figure class="blog-figure">
+<svg viewBox="0 0 480 274" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dta98377ba dda98377ba"><title id="dta98377ba">Four SLIs for a detection service</title><desc id="dda98377ba">Four indicators for running detection as a service: time to detect, from first malicious event to first alert a human sees; coverage of priority techniques by detections proven in a test; freshness, the delay from event to searchable; and completeness, critical sources reporting out of those expected.</desc><rect x="16" y="14" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,14 L21,68" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="39" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Time to detect</text><text x="36" y="57" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">first malicious event to first alert a human sees</text><text x="452" y="37" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">latency</text><rect x="16" y="78" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,78 L21,132" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="103" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Coverage</text><text x="36" y="121" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">priority techniques with a detection proven in a test</text><text x="452" y="101" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">breadth</text><rect x="16" y="142" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,142 L21,196" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="167" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Freshness</text><text x="36" y="185" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">delay from an event happening to it being searchable</text><text x="452" y="165" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">ingest lag</text><rect x="16" y="206" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,206 L21,260" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="231" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Completeness</text><text x="36" y="249" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">critical sources reporting, out of those expected</text><text x="452" y="229" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">silence</text></svg>
+<figcaption>Detection is a service with users and an objective. These four indicators say whether it is meeting it.</figcaption>
+</figure>
+<p><strong>Time to detect</strong> is the headline indicator: the gap between the first malicious event and the first alert a human sees. You only learn it for real intrusions in hindsight, so measure it continuously with safe, scripted simulations, such as Atomic Red Team tests or replays of a past incident's telemetry, and record how long each one took to surface. Set objectives per class of behaviour rather than one number for everything. "Use of a dormant administrator account alerts within 10 minutes, 95% of the time" is a target a team can engineer towards. And notice what the breakout figures imply: an objective measured in hours is one an average eCrime crew beats with time to spare.</p>
+<p><strong>Coverage</strong> is breadth. Of the attacker techniques you have decided matter, how many have a detection that has fired in a test within the last quarter? A rule that has never fired is a hypothesis, in the same way that a backup that has never been restored is a hope.</p>
+<p><strong>Freshness</strong> will look familiar. If security-relevant logs take 40 minutes to become searchable, your floor for time to detect is 40 minutes, whatever your rules say. Give ingest lag an SLO and alert on it with the same <a href="https://slo-education.com.au/blog/2026-08-10-burn-rate-alerts-catch-slo-breaches-before-they-land">multi-window burn rate</a> approach you use for user-facing objectives.</p>
+<p><strong>Completeness</strong> catches the quietest failure of all: a source that stops sending. Pipelines drop sources by accident, and intruders stop logging agents on purpose; it is a routine step, not an advanced one. Either way, silence should page. A per-source heartbeat, "expected but missing for 15 minutes", costs almost nothing and closes one of the cheapest gaps an attacker can use.</p>
+<p>Then check retention against dwell time rather than against storage cost. Mandiant reports that the BRICKSTORM backdoor reached dwell times of nearly 400 days, and warns that standard 90-day retention policies leave organisations "completely blind" to campaigns like it. Its advice is to retain logs well beyond 90 days and to forward network device and hypervisor telemetry, not just server logs, to central long-term storage. The <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-234a">joint ASD and CISA guidance on event logging</a> supplies the rest of the baseline: an agreed logging policy, centralised collection and correlation, and storage that protects the integrity of the logs. In practice that usually means tiers: 30 days hot for debugging, and 13 months or more of cheaper storage for authentication, administrative and network events. Thirteen months is not arbitrary. It is roughly how long BRICKSTORM went unnoticed.</p>
+<h2>Give the Pipeline an Error Budget</h2>
+<p>Once detection has SLOs it can have an <a href="https://slo-education.com.au/error-budget-calculator">error budget</a>, and the budget does the job it does for any service: it turns arguments into decisions. If freshness has burned through its budget this month, the next sprint goes on the pipeline, not on new detection rules that nobody will see in time. If coverage is slipping because applications shipped without the audit events the rules depend on, that is a reliability defect in the product, and it belongs in the same backlog as any other defect.</p>
+<p>The same framing settles the ownership question that stalls most convergence efforts. The SRE team owns freshness and completeness, because it already runs pipelines. The security team owns coverage and time to detect, because it knows what attackers do. Both report against the same objectives, on the same dashboard, and both are paged by the same <a href="https://slo-education.com.au/incident-management">incident process</a>.</p>
+<h2>Speed Comes From Plumbing, Not Heroics</h2>
+<p>IBM found that organisations which used security AI and automation extensively identified and contained breaches 65 days faster, and saved US$1.93 million on average, yet only 36% of breached organisations did so. It would be easy to read that as an advertisement for buying AI. It is better read as a lesson SREs already learned: mean time to recovery fell when teams invested in telemetry, runbooks and automation, not when they hired faster humans. Detection works the same way.</p>
+<p>One honest caveat. Observability does not prevent breaches; patching, phishing-resistant MFA and least privilege do. What observability shortens is the window between an intruder's first move and the moment somebody acts on it, and every figure above says that window is where the damage is done.</p>
+<p>The other six articles in this series apply the idea to this year's stories: <a href="https://slo-education.com.au/blog/2026-12-12-australias-december-breaches-seeing-data-leave-before-it-appears-for-sale">data leaving during Australia's December breaches</a>, <a href="https://slo-education.com.au/blog/2026-12-12-patching-is-not-remediation-the-logs-you-need-before-the-fix-exists">zero-days where the patch is not the end</a>, <a href="https://slo-education.com.au/blog/2026-12-12-provenance-is-not-enough-catching-supply-chain-worms-in-ci-cd-telemetry">worms in the npm registry</a>, <a href="https://slo-education.com.au/blog/2026-12-12-when-the-attacker-is-an-agent-detecting-machine-speed-intrusions">attackers that are agents</a>, <a href="https://slo-education.com.au/blog/2026-12-12-the-breach-came-through-an-integration-observing-oauth-tokens-and-saas-supply-chains">breaches that arrive through an integration</a>, and <a href="https://slo-education.com.au/blog/2026-12-12-ransomware-is-an-availability-incident-recovery-slos-and-telemetry-that-survives">ransomware as an availability incident</a>.</p>
+                </article>
+                <p class="blog-ai-notice"><strong>This article was generated with the help of AI.</strong></p>
+            </div>
+        </section>
+
+        <div id="resources-section"></div>
+    </main>
+
+    <footer></footer>
+
+    <!-- Cookie Consent & Analytics Script -->
+    <script>
+        const CONSENT_KEY = 'slo-education-analytics-consent';
+        const consentBanner = document.getElementById('cookie-consent-banner');
+        const acceptBtn = document.getElementById('cookie-accept');
+        const declineBtn = document.getElementById('cookie-decline');
+
+        function checkConsent() {
+            const consent = localStorage.getItem(CONSENT_KEY);
+            if (consent === null) {
+                consentBanner.style.display = 'block';
+            } else if (consent === 'accepted') {
+                initializeAnalytics();
+            }
+        }
+
+        function initializeAnalytics() {
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=G-0XTFS0T3Y0';
+            document.head.appendChild(script);
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function(){ dataLayer.push(arguments); };
+            window.gtag('js', new Date());
+            window.gtag('config', 'G-0XTFS0T3Y0', { 'anonymize_ip': true });
+        }
+
+        acceptBtn.addEventListener('click', function() {
+            localStorage.setItem(CONSENT_KEY, 'accepted');
+            consentBanner.style.display = 'none';
+            initializeAnalytics();
+        });
+
+        declineBtn.addEventListener('click', function() {
+            localStorage.setItem(CONSENT_KEY, 'declined');
+            consentBanner.style.display = 'none';
+        });
+
+        checkConsent();
+    </script>
+
+    <script src="../scripts/menu.js"></script>
+    <script src="../scripts/resources.js" defer></script>
+    <script src="../scripts/footer.js" defer></script>
+</body>
+</html>

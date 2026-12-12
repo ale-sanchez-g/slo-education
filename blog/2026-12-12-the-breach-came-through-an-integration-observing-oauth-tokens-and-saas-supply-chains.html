@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nearly half of breaches now involve a third party, and stolen OAuth tokens skip the login alerts most teams rely on. Learn the integration signals that catch token abuse early.">
+    <meta name="keywords" content="OAuth token abuse, SaaS security, third-party risk, connected apps, Salesloft Drift, ShinyHunters, voice phishing, API audit logs, integration monitoring, SRE">
+    <meta property="og:title" content="The Breach Came Through an Integration: Observing OAuth Tokens and SaaS Supply Chains - SLO Education Hub">
+    <meta property="og:description" content="Nearly half of breaches now involve a third party, and stolen OAuth tokens skip the login alerts most teams rely on. Learn the integration signals that catch token abuse early.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://slo-education.com.au/blog/2026-12-12-the-breach-came-through-an-integration-observing-oauth-tokens-and-saas-supply-chains">
+    <meta property="article:published_time" content="2026-12-12">
+    <title>The Breach Came Through an Integration: Observing OAuth Tokens and SaaS Supply Chains - SLO Education Hub</title>
+    <link rel="stylesheet" href="../style/inter.css">
+    <link rel="stylesheet" href="../style/styles.css">
+    <link rel="stylesheet" href="../style/blog.css">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://slo-education.com.au/blog/2026-12-12-the-breach-came-through-an-integration-observing-oauth-tokens-and-saas-supply-chains">
+</head>
+<body>
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-consent-banner" class="cookie-banner" style="display: none;">
+        <div class="cookie-banner-content">
+            <p>
+                <strong>We value your privacy</strong><br>
+                We use cookies and analytics tools to improve your experience and understand how you use our site.
+                By clicking "Accept", you consent to the use of Google Analytics.
+                <a href="/privacy-policy" style="color: #fff; text-decoration: underline;">Learn more</a>
+            </p>
+            <div class="cookie-banner-buttons">
+                <button id="cookie-accept" class="cookie-btn cookie-accept">Accept</button>
+                <button id="cookie-decline" class="cookie-btn cookie-decline">Decline</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="/">SLO Education</a></h1>
+                <ul class="nav-links"></ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>The Breach Came Through an Integration: Observing OAuth Tokens and SaaS Supply Chains</h2>
+                <p class="hero-subtitle">Nearly half of breaches now involve a third party, and stolen OAuth tokens skip the login alerts most teams rely on. Learn the integration signals that catch token abuse early.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <a href="/blog/" class="blog-back-link">← Back to Blog</a>
+                <div class="blog-post-meta">
+                    <span>2026-12-12</span>
+                    <span class="blog-post-tag">Security</span><span class="blog-post-tag">Observability</span><span class="blog-post-tag">Third-Party Risk</span>
+                </div>
+                <article class="blog-post-content">
+<p>In July, Microsoft <a href="https://www.microsoft.com/en-us/security/blog/2026/07/13/defending-saas-based-applications-against-shinyhunters-oauth-abuse/">published guidance</a> on a campaign it attributed to the group known as ShinyHunters, in which attackers went after data held in SaaS applications. The techniques were not exotic. Callers posed as IT support and talked employees into approving a malicious connected app dressed up as a data loading tool. In other cases, OAuth tokens already stolen from third-party integrations were reused to pull data out directly. None of it depended on a vulnerability in the platforms themselves. The detail that should worry an observability team most is that, because the activity used valid tokens and legitimate APIs, it looked like ordinary integration traffic, and sign-in monitoring had nothing to see.</p>
+<p>The same pattern was behind one of the most widely felt SaaS breaches of 2025. Between 8 and 18 August that year, according to <a href="https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift">Google's Threat Intelligence Group</a>, an actor it tracks as UNC6395 used OAuth tokens stolen from the Salesloft Drift chat integration to export data from Salesforce customers' instances, then searched what it took for AWS keys, passwords and Snowflake tokens. Salesforce <a href="https://help.salesforce.com/s/articleView?id=005134951&amp;language=en_US&amp;type=1">said</a> the cause was compromised Drift connection credentials, not a flaw in its core platform. Three months later it issued another <a href="https://help.salesforce.com/s/articleView?id=005229029&amp;language=en_US&amp;type=1">advisory</a>, this time about unusual activity related to the Gainsight application.</p>
+<p>An OAuth token is a valet key. You hand it to a service so it can do one job on your behalf, and the car does not complain when the key is used, because the key is genuine. Most security monitoring is built to notice broken windows: failed passwords, unfamiliar devices, logins from the wrong country. Token abuse never breaks a window. It drives off with the key you handed over.</p>
+<h2>Why: Your Attack Surface Includes Everyone You Integrate With</h2>
+<p>Verizon's <a href="https://www.verizon.com/business/resources/reports/dbir/">2026 Data Breach Investigations Report</a> found third-party involvement in 48% of breaches, up 60% on the year before, and found that only 23% of third parties had fully fixed missing multi-factor authentication on their cloud accounts. Every integration you approve extends your perimeter to include its vendor's security, that vendor's own suppliers and every token stored along the way. Drift was a chat widget. Its tokens opened the customer databases of many of the companies that used it.</p>
+<p>The way in is often a conversation rather than an exploit. Mandiant's <a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026">M-Trends 2026</a> ranks voice phishing as the second most common initial infection vector, at 11% of its investigations, and this month ASD warned that scammers are impersonating IT support on Microsoft Teams to trick staff into granting remote access. A convincing caller who walks an employee through approving a "required" app ends up with a token the employee had every right to grant. No password is stolen, no alert fires, and the audit log records a routine consent.</p>
+<figure class="blog-figure">
+<svg viewBox="0 0 480 274" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dtac25ecd4 ddac25ecd4"><title id="dtac25ecd4">Why login monitoring misses token abuse</title><desc id="ddac25ecd4">Four rows. Password spraying produces many failed sign-ins from new places, so login alerts fire. A stolen OAuth token involves no sign-in at all, just API calls with a valid token, so nothing fires. A rogue app approved by phone looks routine, because a real user granted consent. API audit logs baselined per app catch both of the last two.</desc><rect x="16" y="14" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,14 L21,68" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="39" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Password spraying</text><text x="36" y="57" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">many failed sign-ins from unfamiliar places</text><text x="452" y="37" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">login alerts fire</text><rect x="16" y="78" width="448" height="54" rx="8" fill="#FAEEED" stroke="#E0E4E0"/><path d="M21,78 L21,132" stroke="#A23B32" stroke-width="5" stroke-linecap="butt"/><text x="36" y="103" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">A stolen OAuth token</text><text x="36" y="121" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">no sign-in at all, just API calls with a valid token</text><text x="452" y="101" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">nothing fires</text><rect x="16" y="142" width="448" height="54" rx="8" fill="#FBF3E7" stroke="#E0E4E0"/><path d="M21,142 L21,196" stroke="#9A6114" stroke-width="5" stroke-linecap="butt"/><text x="36" y="167" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">A rogue app approved by phone</text><text x="36" y="185" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">a real user grants consent to a fake tool</text><text x="452" y="165" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">looks routine</text><rect x="16" y="206" width="448" height="54" rx="8" fill="#EDF3F8" stroke="#E0E4E0"/><path d="M21,206 L21,260" stroke="#2C6E9B" stroke-width="5" stroke-linecap="butt"/><text x="36" y="231" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">API audit logs per app</text><text x="36" y="249" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">volume, breadth and origin against a baseline</text><text x="452" y="229" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">catches both</text></svg>
+<figcaption>Sign-in monitoring watches the front door. Token abuse arrives with a key that already works.</figcaption>
+</figure>
+<h2>What: Treat Every Integration as a Service</h2>
+<p>SRE teams already know how to watch something they do not control: give it indicators and a baseline, and alert on deviation. An integration is just another service with a contract. A CRM's chat widget should read conversation records at a steady rate, from its vendor's networks, in patterns that barely change from week to week. Four signals describe that contract well enough to notice when it breaks, in the same way the four golden signals describe a healthy service.</p>
+<figure class="blog-figure">
+<svg viewBox="0 0 480 274" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dtfb6c600b ddfb6c600b"><title id="dtfb6c600b">Golden signals for an integration</title><desc id="ddfb6c600b">Four signals for each connected app: volume, the records and bytes it reads per hour; breadth, the objects and fields it touches; origin, the networks and user agents its calls come from; and grants, new consents, scopes and app registrations.</desc><rect x="16" y="14" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,14 L21,68" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="39" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Volume</text><text x="36" y="57" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">records and bytes each app reads per hour</text><text x="452" y="37" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">how much</text><rect x="16" y="78" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,78 L21,132" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="103" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Breadth</text><text x="36" y="121" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">objects and fields each app touches</text><text x="452" y="101" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">how wide</text><rect x="16" y="142" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,142 L21,196" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="167" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Origin</text><text x="36" y="185" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">the networks and user agents its calls come from</text><text x="452" y="165" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">from where</text><rect x="16" y="206" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,206 L21,260" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="231" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Grants</text><text x="36" y="249" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">new consents, scopes and app registrations</text><text x="452" y="229" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">what changed</text></svg>
+<figcaption>An integration is a service with a contract. These four signals tell you when the contract breaks.</figcaption>
+</figure>
+<p><strong>Volume.</strong> Records and bytes read per app per hour. A bulk export by an app whose normal job is to write a few notes a day is the loudest signal on this list, and in most token-abuse cases it is the one step the attacker cannot avoid, because taking the data is the point.</p>
+<p><strong>Breadth.</strong> Distinct objects and fields touched. An integration that has only ever read contacts and suddenly queries cases, attachments and custom objects is doing someone else's job. Breadth matters because the data attackers value most, including the credentials people paste into support cases and notes, often lives in objects an integration has no reason to read.</p>
+<p><strong>Origin.</strong> The networks, regions and user agents that API calls come from. A vendor's integration calls from the vendor's infrastructure, consistently. The same token used from a hosting provider it has never used, or with a scripting library's default user agent, is very likely a stolen token being used somewhere else.</p>
+<p><strong>Grants.</strong> New consents, new scopes and new app registrations. These are rare events in a healthy tenant, which makes them cheap to watch. Every new app with read access to bulk data should produce an event that someone reviews. Better still, match consents against your service desk: a new app approved with no ticket behind it is exactly what a fake IT support call produces.</p>
+<p>One question cuts across all four signals: is the app still used at all? Integrations outlive the projects that installed them. A trial tool from two years ago, still holding a refresh token with read access to your CRM, contributes nothing and risks everything. An app whose volume has been zero for ninety days is a candidate for revocation, not for monitoring.</p>
+<p>If you already track the reliability of your integrations, much of this data is sitting in your telemetry. Request counts, error rates and latency per vendor API are the same events, viewed by a different team with a different question.</p>
+<h2>How: Instrument the Integration Layer</h2>
+<p><strong>Export SaaS audit logs into your own pipeline.</strong> Most major SaaS platforms record API activity per app or token, sometimes only on a paid tier, and many keep it for less time than an investigation needs. Find out which tier you have before you need it, export the logs continuously into the same backend as the rest of your telemetry, and attach the app, token and user to every event. The vendor's console is fine for browsing. Detection needs your baselines, your retention and your alerting.</p>
+<p><strong>Make consent a reviewed change.</strong> Most identity platforms let administrators require approval before users can grant broad access to an app. Turn that on, and treat a new integration with bulk read access like a production change: a named requester, a reviewer and a record. That will not stop every token theft, but it removes the cheapest path, where a phone call is enough to create a new one.</p>
+<p><strong>Build your vendor inventory from traces.</strong> Procurement lists record the vendors you pay. Distributed traces and egress logs record the vendors your services actually talk to, and SaaS audit logs record the apps that talk to your data. Reconcile the three every month. The integrations that appear in telemetry but not in procurement are the ones nobody is watching.</p>
+<p><strong>Alert on sustained deviation per app.</strong> Use the same multi-window approach as <a href="https://slo-education.com.au/blog/2026-08-10-burn-rate-alerts-catch-slo-breaches-before-they-land">burn rate alerts</a>: page when volume or breadth exceeds an app's baseline by a wide margin over both a short window and a long one, and send new grants with broad scopes to a reviewer straight away. Give known batch jobs their own baselines rather than exemptions.</p>
+<p><strong>Get secrets out of SaaS data, then plant fake ones.</strong> The Drift actor searched stolen records for credentials because support cases and notes are full of them. Scan your SaaS objects for keys and passwords, rotate what you find, and add a few <a href="https://slo-education.com.au/blog/2026-12-12-when-the-attacker-is-an-agent-detecting-machine-speed-intrusions">canary credentials</a> in places a bulk export would sweep up. If one is ever used, you will know which system's data left, and roughly when.</p>
+<p><strong>Rehearse revocation, and measure it.</strong> In the Drift case, the theft window Google described ran from 8 to 18 August, and the tokens were revoked on 20 August. Revocation is the containment step for token abuse, and it is only fast if it has been practised. Who can revoke every token for one integration, across every platform it touches, and how long does it take? Time it in a game day and make the answer an SLI. Detection speed matters even more, because most of the damage happens before anyone knows there is anything to revoke.</p>
+<figure class="blog-figure">
+<svg viewBox="0 0 480 268" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dtbd2fec3c ddbd2fec3c"><title id="dtbd2fec3c">Five questions for every connected app</title><desc id="ddbd2fec3c">Five questions to answer for each integration: who owns it, what it can read and write, when it last ran, what normal looks like, and how fast it can be revoked everywhere.</desc><rect x="16" y="14" width="448" height="40" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,14 L21,54" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="39" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Who owns it?</text><text x="452" y="39" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">owner</text><rect x="16" y="64" width="448" height="40" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,64 L21,104" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="89" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">What can it read and write?</text><text x="452" y="89" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">scopes</text><rect x="16" y="114" width="448" height="40" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,114 L21,154" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="139" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">When did it last run?</text><text x="452" y="139" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">last used</text><rect x="16" y="164" width="448" height="40" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,164 L21,204" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="189" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">What does normal look like?</text><text x="452" y="189" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">baseline</text><rect x="16" y="214" width="448" height="40" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,214 L21,254" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="239" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">How fast can we revoke it everywhere?</text><text x="452" y="239" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">revoke time</text></svg>
+<figcaption>If nobody can answer the first question, the other four are unlikely to have answers either.</figcaption>
+</figure>
+<h2>Trust Is Transitive, So Verify It Continuously</h2>
+<p>Third-party risk is usually managed with questionnaires, contracts and annual reviews. Those are worth having, but they describe what a vendor promised, not what its tokens are doing right now. Telemetry tells you the second, and it is the one answer an attacker cannot fill in on the vendor's behalf.</p>
+<p>The five questions above make a good first audit, and most organisations cannot answer all of them for every integration. Start with the apps that can read bulk customer data. For each one, write down its owner and its baseline, then alert when either changes. The <a href="https://slo-education.com.au/blog/2026-12-12-seconds-to-break-out-days-to-notice-security-is-now-an-observability-problem">first article in this series</a> covers how to run detection as a service with objectives, and the <a href="https://slo-education.com.au/blog/2026-12-12-provenance-is-not-enough-catching-supply-chain-worms-in-ci-cd-telemetry">supply chain article</a> covers the same transitive-trust problem one layer down, in the packages your builds install.</p>
+                </article>
+                <p class="blog-ai-notice"><strong>This article was generated with the help of AI.</strong></p>
+            </div>
+        </section>
+
+        <div id="resources-section"></div>
+    </main>
+
+    <footer></footer>
+
+    <!-- Cookie Consent & Analytics Script -->
+    <script>
+        const CONSENT_KEY = 'slo-education-analytics-consent';
+        const consentBanner = document.getElementById('cookie-consent-banner');
+        const acceptBtn = document.getElementById('cookie-accept');
+        const declineBtn = document.getElementById('cookie-decline');
+
+        function checkConsent() {
+            const consent = localStorage.getItem(CONSENT_KEY);
+            if (consent === null) {
+                consentBanner.style.display = 'block';
+            } else if (consent === 'accepted') {
+                initializeAnalytics();
+            }
+        }
+
+        function initializeAnalytics() {
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=G-0XTFS0T3Y0';
+            document.head.appendChild(script);
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function(){ dataLayer.push(arguments); };
+            window.gtag('js', new Date());
+            window.gtag('config', 'G-0XTFS0T3Y0', { 'anonymize_ip': true });
+        }
+
+        acceptBtn.addEventListener('click', function() {
+            localStorage.setItem(CONSENT_KEY, 'accepted');
+            consentBanner.style.display = 'none';
+            initializeAnalytics();
+        });
+
+        declineBtn.addEventListener('click', function() {
+            localStorage.setItem(CONSENT_KEY, 'declined');
+            consentBanner.style.display = 'none';
+        });
+
+        checkConsent();
+    </script>
+
+    <script src="../scripts/menu.js"></script>
+    <script src="../scripts/resources.js" defer></script>
+    <script src="../scripts/footer.js" defer></script>
+</body>
+</html>

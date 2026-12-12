@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ransomware&#x27;s real cost is downtime, and attackers now go after backups, identity and telemetry first. Learn the precursors to watch and how to set recovery SLOs you can prove.">
+    <meta name="keywords" content="ransomware, recovery SLOs, RTO, RPO, immutable backups, backup monitoring, out-of-band telemetry, cyber resilience, incident management, error budgets, SRE">
+    <meta property="og:title" content="Ransomware Is an Availability Incident: Recovery SLOs and Telemetry That Survives - SLO Education Hub">
+    <meta property="og:description" content="Ransomware&#x27;s real cost is downtime, and attackers now go after backups, identity and telemetry first. Learn the precursors to watch and how to set recovery SLOs you can prove.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://slo-education.com.au/blog/2026-12-12-ransomware-is-an-availability-incident-recovery-slos-and-telemetry-that-survives">
+    <meta property="article:published_time" content="2026-12-12">
+    <title>Ransomware Is an Availability Incident: Recovery SLOs and Telemetry That Survives - SLO Education Hub</title>
+    <link rel="stylesheet" href="../style/inter.css">
+    <link rel="stylesheet" href="../style/styles.css">
+    <link rel="stylesheet" href="../style/blog.css">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://slo-education.com.au/blog/2026-12-12-ransomware-is-an-availability-incident-recovery-slos-and-telemetry-that-survives">
+</head>
+<body>
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-consent-banner" class="cookie-banner" style="display: none;">
+        <div class="cookie-banner-content">
+            <p>
+                <strong>We value your privacy</strong><br>
+                We use cookies and analytics tools to improve your experience and understand how you use our site.
+                By clicking "Accept", you consent to the use of Google Analytics.
+                <a href="/privacy-policy" style="color: #fff; text-decoration: underline;">Learn more</a>
+            </p>
+            <div class="cookie-banner-buttons">
+                <button id="cookie-accept" class="cookie-btn cookie-accept">Accept</button>
+                <button id="cookie-decline" class="cookie-btn cookie-decline">Decline</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="/">SLO Education</a></h1>
+                <ul class="nav-links"></ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>Ransomware Is an Availability Incident: Recovery SLOs and Telemetry That Survives</h2>
+                <p class="hero-subtitle">Ransomware&#x27;s real cost is downtime, and attackers now go after backups, identity and telemetry first. Learn the precursors to watch and how to set recovery SLOs you can prove.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <a href="/blog/" class="blog-back-link">← Back to Blog</a>
+                <div class="blog-post-meta">
+                    <span>2026-12-12</span>
+                    <span class="blog-post-tag">Security</span><span class="blog-post-tag">Reliability</span><span class="blog-post-tag">Incident Management</span>
+                </div>
+                <article class="blog-post-content">
+<p>For customers, a cyber incident does not look like a security event. It looks like an outage. On 8 December, Woolworths <a href="https://www.abc.net.au/news/2026-12-08/woolworths-shuts-down-website-over-cyber-incident/107475488">took online shopping and its Everyday Rewards program offline</a> after identifying "potential unauthorised activity", with no timeframe for a return. Woolworths has not said publicly what that activity was, and the point here does not depend on it: for millions of shoppers, the experience was a website that did not work.</p>
+<p>One of the costliest recent examples of a cyber incident becoming an availability incident is Jaguar Land Rover. Production stopped on 1 September 2025 and did not restart for about five weeks. The UK's <a href="https://cybermonitoringcentre.com/2025/10/22/cyber-monitoring-centre-statement-on-the-jaguar-land-rovercyber-incident-october-2025/">Cyber Monitoring Centre</a> classified it as a systemic event and modelled the cost to the UK economy at around £1.9 billion, with more than 5,000 British organisations affected. Most of that loss came from output that JLR and its suppliers never made.</p>
+<p>Every office runs fire drills, not because fires are common but because the middle of a fire is the wrong time to learn where the exits are. Restore drills are the fire drills of ransomware. Most organisations have a backup policy. Far fewer have timed how long it takes to walk out of the building.</p>
+<h2>Why: The Ransom Is the Small Number</h2>
+<p>Ransomware is now present in almost half of all breaches. Verizon's <a href="https://www.verizon.com/business/resources/reports/dbir/">2026 Data Breach Investigations Report</a> found it in 48%, up from 44%, and found that 69% of victims did not pay, with a median ransom of US$139,875. In Australia, ASD's <a href="https://www.asd.gov.au/news/2026-10-27-australian-signals-directorate-releases-seventh-annual-cyber-threat-report-2025-26">latest annual cyber threat report</a> recorded 139 ransomware incidents, about the same as the year before, but the number of extensive ones rose from 16 to 24.</p>
+<p>Set those figures beside Jaguar Land Rover's and the lesson is plain. The ransom, paid or not, is rarely the large number. Downtime is. That makes ransomware as much a reliability problem as a security one, and the tools SRE teams already use for availability (objectives, error budgets, incident command and rehearsal) apply directly. The <a href="https://slo-education.com.au/blog/2026-03-30-the-true-cost-of-downtime-quantifying-unreliability">true cost of downtime</a> is the right frame for the business case.</p>
+<p>Attackers know this too, which is why they go after recovery first. Mandiant's <a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026">M-Trends 2026</a> describes ransomware groups such as Akira and Qilin targeting backup systems, identity services and virtualisation management, deleting cloud backup objects and encrypting hypervisor datastores so that whole fleets of virtual machines go down at once. It also found that an earlier compromise was the starting point for 30% of ransomware intrusions, double the year before. The group that encrypts your systems is often not the group that first got in.</p>
+<h2>What: The Precursors Are Operational Signals</h2>
+<p>Encryption is the last step of a ransomware attack, not the first, and most of the steps before it look like operations work done at the wrong time by the wrong account. That is good news for anyone who already watches operations.</p>
+<figure class="blog-figure">
+<svg viewBox="0 0 480 338" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dt26c02bbe dd26c02bbe"><title id="dt26c02bbe">Ransomware precursors, from earliest to too late</title><desc id="dd26c02bbe">Five rungs, from earliest to latest. Access changes hands: new remote tools, new admin sessions and unfamiliar hosts. Identity is reshaped: new privileged accounts, group and policy changes. Recovery is sabotaged: backup jobs fail and snapshots or backup objects are deleted. Telemetry goes quiet: agents stop and audit logging is switched off. Encryption starts: mass file changes and virtual machines failing together, which is too late to prevent anything.</desc><rect x="16" y="14" width="448" height="54" rx="8" fill="#EDF3F8" stroke="#E0E4E0"/><path d="M21,14 L21,68" stroke="#2C6E9B" stroke-width="5" stroke-linecap="butt"/><text x="36" y="39" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Access changes hands</text><text x="36" y="57" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">new remote tools, new admin sessions, unfamiliar hosts</text><text x="452" y="37" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">earliest</text><rect x="16" y="78" width="448" height="54" rx="8" fill="#FBF3E7" stroke="#E0E4E0"/><path d="M21,78 L21,132" stroke="#9A6114" stroke-width="5" stroke-linecap="butt"/><text x="36" y="103" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Identity is reshaped</text><text x="36" y="121" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">new privileged accounts, group and policy changes</text><text x="452" y="101" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">early</text><rect x="16" y="142" width="448" height="54" rx="8" fill="#FBF3E7" stroke="#E0E4E0"/><path d="M21,142 L21,196" stroke="#9A6114" stroke-width="5" stroke-linecap="butt"/><text x="36" y="167" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Recovery is sabotaged</text><text x="36" y="185" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">backup jobs fail, snapshots and backups deleted</text><text x="452" y="165" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">late</text><rect x="16" y="206" width="448" height="54" rx="8" fill="#FAEEED" stroke="#E0E4E0"/><path d="M21,206 L21,260" stroke="#A23B32" stroke-width="5" stroke-linecap="butt"/><text x="36" y="231" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Telemetry goes quiet</text><text x="36" y="249" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">agents stop and audit logging is switched off</text><text x="452" y="229" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">very late</text><rect x="16" y="270" width="448" height="54" rx="8" fill="#FAEEED" stroke="#E0E4E0"/><path d="M21,270 L21,324" stroke="#A23B32" stroke-width="5" stroke-linecap="butt"/><text x="36" y="295" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Encryption starts</text><text x="36" y="313" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">mass file changes, virtual machines failing together</text><text x="452" y="293" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">too late</text></svg>
+<figcaption>Encryption is the last step, not the first. Every rung above it is a chance to stop the attack.</figcaption>
+</figure>
+<p><strong>Access changes hands.</strong> New remote management tools, new admin sessions from unfamiliar hosts, and accounts logging in from places they never have are the earliest rungs and the cheapest to act on. Because access is so often passed from one group to another, a quiet account that suddenly becomes busy is worth a look even if nothing else has happened.</p>
+<p><strong>Identity is reshaped.</strong> To deploy ransomware widely, attackers usually need more privilege than they started with: new privileged accounts, changes to administrative groups, new policies pushed across the fleet. These are change events, and in a well-run estate changes arrive through a pipeline with a record. A privileged change with no matching change record is an incident until proven otherwise.</p>
+<p><strong>Recovery is sabotaged.</strong> Backup job failures, deleted snapshots, shortened retention and new deletion rights on backup storage usually land in a low-priority queue. Combined with an identity change in the same week, they are among the clearest warnings you will get. Route backup health to the same alerting as production health, and treat any deletion of backup data as a page.</p>
+<p><strong>Telemetry goes quiet.</strong> Endpoint agents stop, audit logging is switched off, log sources fall silent. Silence is easy to miss because nothing arrives to announce it. Alert on absence instead: every critical source should have an expected heartbeat, and a source that stops reporting is the completeness SLI from the <a href="https://slo-education.com.au/blog/2026-12-12-seconds-to-break-out-days-to-notice-security-is-now-an-observability-problem">first article in this series</a> breaching in real time.</p>
+<p><strong>Encryption starts.</strong> Mass file renames, bursts of writes and virtual machines failing together are unmistakable, and by this point the response is about limiting the blast radius rather than preventing anything. Everything above this rung is where observability changes the outcome.</p>
+<h2>How: Recovery Objectives You Can Prove</h2>
+<p><strong>Turn RTO and RPO into SLOs.</strong> Most organisations have recovery time and recovery point objectives written into a continuity plan. Few measure them. Treat them like any other objective: define indicators, measure them regularly and report the results with the same honesty as an availability SLO.</p>
+<figure class="blog-figure">
+<svg viewBox="0 0 480 274" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dt51c58e0f dd51c58e0f"><title id="dt51c58e0f">Four recovery SLIs</title><desc id="dd51c58e0f">Four indicators for recovery: restore success rate, the share of test restores that complete and pass checks; time to restore a journey, from decision to a critical user journey working, compared with the RTO; recovery point, the age of the newest clean restorable copy, compared with the RPO; and time to restore visibility, from rebuild start to telemetry you can trust.</desc><rect x="16" y="14" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,14 L21,68" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="39" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Restore success rate</text><text x="36" y="57" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">test restores that complete and pass integrity checks</text><text x="452" y="37" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">can we?</text><rect x="16" y="78" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,78 L21,132" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="103" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Time to restore a journey</text><text x="36" y="121" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">from decision to a critical user journey working</text><text x="452" y="101" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">vs RTO</text><rect x="16" y="142" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,142 L21,196" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="167" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Recovery point</text><text x="36" y="185" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">age of the newest clean copy that actually restores</text><text x="452" y="165" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">vs RPO</text><rect x="16" y="206" width="448" height="54" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><path d="M21,206 L21,260" stroke="#2D6A4F" stroke-width="5" stroke-linecap="butt"/><text x="36" y="231" font-size="14.5" fill="#1B4332" font-weight="600" text-anchor="start">Time to restore visibility</text><text x="36" y="249" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">from rebuild start to telemetry you can trust</text><text x="452" y="229" font-size="12" fill="#5A5A6E" font-weight="400" text-anchor="end">measure first</text></svg>
+<figcaption>A backup job proves data was copied. Only a timed, checked restore proves you can recover.</figcaption>
+</figure>
+<p><strong>Measure restores, not backups.</strong> A successful backup job proves that data was copied. Only a restore proves it can be used. Automate test restores into an isolated environment on a schedule, run integrity checks on what comes back and track the success rate. The newest copy that passes is your real recovery point, whatever the backup schedule says. Include your identity services in the drill. If the directory cannot be restored, nothing else can authenticate, and every other restore waits behind it.</p>
+<p><strong>Time the restore of a user journey, not a server.</strong> Customers do not care that a database is back; they care whether they can check out. Rehearse restoring one <a href="https://slo-education.com.au/cuj-sli-slo-error-budget">critical user journey</a> end to end in a <a href="https://slo-education.com.au/blog/2026-08-26-break-it-on-purpose-chaos-engineering-with-slos-as-the-safety-net">game day</a>, including the identity services and configuration it depends on, and compare the time with your RTO. The first rehearsal is usually humbling, which is exactly why it is worth running before an attacker schedules one for you.</p>
+<p><strong>Restore visibility first.</strong> You cannot safely restore what you cannot see. If an attacker may still be present, every system you bring back needs telemetry before it needs traffic, or you risk restoring straight into the same compromise. Make the time to restore trustworthy telemetry the first recovery SLI, and design for it.</p>
+<figure class="blog-figure">
+<svg viewBox="0 0 480 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dt1e652932 dd1e652932"><title id="dt1e652932">Keep telemetry and backups out of the attacker&#x27;s reach</title><desc id="dd1e652932">Two columns. The production plane shares the corporate directory, has admins who can delete anything, keeps logs beside the workloads and has backups that trust the same domain. The out-of-band plane has a separate identity and admins, write-once retention-locked storage, events that leave the host at once, and alerts when a source goes quiet.</desc><rect x="16" y="14" width="218" height="154" rx="8" fill="#FAEEED" stroke="#E0E4E0"/><rect x="16" y="14" width="218" height="34" rx="8" fill="#A23B32" fill-opacity="0.16"/><text x="125.0" y="36" font-size="13.5" fill="#A23B32" font-weight="700" text-anchor="middle">Production plane</text><text x="30" y="68" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">• Shares the corporate directory</text><text x="30" y="98" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">• Admins can delete anything</text><text x="30" y="128" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">• Logs sit beside workloads</text><text x="30" y="158" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">• Backups trust the same domain</text><rect x="246" y="14" width="218" height="154" rx="8" fill="#E9F4EE" stroke="#E0E4E0"/><rect x="246" y="14" width="218" height="34" rx="8" fill="#2D6A4F" fill-opacity="0.16"/><text x="355.0" y="36" font-size="13.5" fill="#2D6A4F" font-weight="700" text-anchor="middle">Out-of-band plane</text><text x="260" y="68" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">• Separate identity and admins</text><text x="260" y="98" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">• Write-once, retention-locked</text><text x="260" y="128" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">• Events leave the host at once</text><text x="260" y="158" font-size="12.5" fill="#5A5A6E" font-weight="400" text-anchor="start">• Alerts when a source is quiet</text></svg>
+<figcaption>If one stolen admin account can delete your backups and your logs, you have one plane, not two.</figcaption>
+</figure>
+<p><strong>Build an out-of-band plane for telemetry and backups.</strong> M-Trends recommends decoupling backup infrastructure from the corporate directory and using immutable storage, because ransomware groups now go after both. Apply the same rule to telemetry. Ship events off each host as they happen, into storage with its own identity, its own administrators and retention locks that even those administrators cannot shorten, such as object storage with a compliance-mode retention lock. The <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-234a">joint ASD and CISA logging guidance</a> lists secure storage and event log integrity among its four key factors for the same reason: logs an intruder can delete are logs you cannot rely on in a review or in the middle of a restore.</p>
+<p><strong>Rehearse the decision to pull the plug.</strong> Shutting systems down is often the right call, and it is always an expensive one. Decide in advance who can make it, on what evidence, and at what scope. Telemetry that can show which systems are clean is what lets you isolate one segment instead of switching off a whole channel. Without it, the only safe scope is everything, and the outage you choose may cost more than the one the attacker planned.</p>
+<p><strong>Count cyber incidents against your error budget.</strong> A ransomware outage is downtime, and it belongs in the same budget, the same <a href="https://slo-education.com.au/incident-management">incident process</a> and the same <a href="https://slo-education.com.au/blog/2026-08-17-post-incident-reviews-that-fix-systems-not-people">blameless review</a> as any other. Doing so brings security work into the reliability conversation, where it competes for engineering time on equal terms with features. If two days of encrypted systems would burn three years of error budget, that is a strong argument for the restore drill.</p>
+<h2>A Bad Week or a Lost Quarter</h2>
+<p>None of this prevents the initial intrusion. Patching, strong authentication and the other fundamentals do that work, imperfectly. What observability changes is the shape of the incident once prevention fails: how early you see the precursors, how much of your recovery the attacker can reach, and how confidently you can bring systems back. That is often the difference between a bad week and a lost quarter.</p>
+<p>This article closes a seven-part series on security as an observability problem. The <a href="https://slo-education.com.au/blog/2026-12-12-seconds-to-break-out-days-to-notice-security-is-now-an-observability-problem">first article</a> sets out detection as a service with SLOs, and the others cover <a href="https://slo-education.com.au/blog/2026-12-12-australias-december-breaches-seeing-data-leave-before-it-appears-for-sale">seeing data leave before it appears for sale</a>, <a href="https://slo-education.com.au/blog/2026-12-12-patching-is-not-remediation-the-logs-you-need-before-the-fix-exists">the logs you need before a fix exists</a>, <a href="https://slo-education.com.au/blog/2026-12-12-provenance-is-not-enough-catching-supply-chain-worms-in-ci-cd-telemetry">supply chain worms in CI/CD telemetry</a>, <a href="https://slo-education.com.au/blog/2026-12-12-when-the-attacker-is-an-agent-detecting-machine-speed-intrusions">machine-speed attackers</a> and <a href="https://slo-education.com.au/blog/2026-12-12-the-breach-came-through-an-integration-observing-oauth-tokens-and-saas-supply-chains">breaches that arrive through integrations</a>. The common thread is simple. Attackers have to do things, and doing things leaves evidence. The job is to collect it, keep it where they cannot reach it, and look at it fast enough to matter.</p>
+                </article>
+                <p class="blog-ai-notice"><strong>This article was generated with the help of AI.</strong></p>
+            </div>
+        </section>
+
+        <div id="resources-section"></div>
+    </main>
+
+    <footer></footer>
+
+    <!-- Cookie Consent & Analytics Script -->
+    <script>
+        const CONSENT_KEY = 'slo-education-analytics-consent';
+        const consentBanner = document.getElementById('cookie-consent-banner');
+        const acceptBtn = document.getElementById('cookie-accept');
+        const declineBtn = document.getElementById('cookie-decline');
+
+        function checkConsent() {
+            const consent = localStorage.getItem(CONSENT_KEY);
+            if (consent === null) {
+                consentBanner.style.display = 'block';
+            } else if (consent === 'accepted') {
+                initializeAnalytics();
+            }
+        }
+
+        function initializeAnalytics() {
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=G-0XTFS0T3Y0';
+            document.head.appendChild(script);
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function(){ dataLayer.push(arguments); };
+            window.gtag('js', new Date());
+            window.gtag('config', 'G-0XTFS0T3Y0', { 'anonymize_ip': true });
+        }
+
+        acceptBtn.addEventListener('click', function() {
+            localStorage.setItem(CONSENT_KEY, 'accepted');
+            consentBanner.style.display = 'none';
+            initializeAnalytics();
+        });
+
+        declineBtn.addEventListener('click', function() {
+            localStorage.setItem(CONSENT_KEY, 'declined');
+            consentBanner.style.display = 'none';
+        });
+
+        checkConsent();
+    </script>
+
+    <script src="../scripts/menu.js"></script>
+    <script src="../scripts/resources.js" defer></script>
+    <script src="../scripts/footer.js" defer></script>
+</body>
+</html>
