@@ -9,7 +9,9 @@ on:
 jobs:
   test:
     timeout-minutes: 15
-    runs-on: ubuntu-latest
+    # Pinned because ubuntu-latest is now Ubuntu 26.04, where Playwright 1.56.1
+    # cannot install browsers. Unpin after upgrading @playwright/test to 1.62+.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -55,7 +57,7 @@ jobs:
 
   visual-tests:
     timeout-minutes: 15
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Pinned for Playwright 1.56.1; see the test job above.
     steps:
     - uses: actions/checkout@v4
 
