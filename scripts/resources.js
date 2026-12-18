@@ -31,7 +31,6 @@
             icon: '<svg class="resource-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5a3.5 3.5 0 0 0 4.6 4.6L21 12l-9 9-3-3 9-9z"/><path d="M6 6l3 3"/><path d="M3.5 10.5l4-4"/></svg>',
             title: 'Tools',
             items: [
-                { text: 'OPM - Open Prompt Manager', url: 'https://opm-dx1.com', external: true },
                 { text: 'Error Budget Calculator', url: '/error-budget-calculator', external: false, rootRelative: false }
             ]
         }
